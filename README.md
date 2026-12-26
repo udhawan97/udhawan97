@@ -6,7 +6,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="./assets/profile-studio/masthead-mobile-dark-static.svg">
   <source media="(max-width: 700px)" srcset="./assets/profile-studio/masthead-mobile-light-static.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-studio/masthead-dark-static.svg">
-  <img src="./assets/profile-studio/masthead-light-static.svg" width="100%" alt="Umang Dhawan · Chicago. Strong chai. Quiet pagers. A Bernedoodle reviews code above Lake Michigan in an Edo-inspired woodblock print.">
+  <img src="./assets/profile-studio/masthead-light-static.svg" width="100%" alt="Umang Dhawan · Chicago. Fewer bugs. More walks. A Bernedoodle types on a laptop by Lake Michigan in an Edo-inspired woodblock print.">
 </picture>
 
 I'm **Umang Dhawan**, a **Senior Consultant at EY Studio+** in Chicago. I lead quality engineering for **four cloud products** and help healthcare teams evaluate AI for contact centers.

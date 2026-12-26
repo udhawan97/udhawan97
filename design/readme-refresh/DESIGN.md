@@ -7,14 +7,15 @@ This repository publishes the GitHub profile README for `udhawan97`. The
 
 The masthead keeps the stacked name from the November profile. A paper boat
 now sails inside a vermilion seal beside it. The four stars echo Chicago's
-flag. On the other side of the print a Bernedoodle reviews code over chai
-on Lake Michigan. The repeating waves along the bottom pick up the pattern
-on the dog's coat.
+flag. On the other side of the print a Bernedoodle types on a laptop by
+Lake Michigan. His motto is “Fewer bugs. More walks.” The repeating waves
+along the bottom pick up the pattern on his coat.
 
-[The print](lakeside.jpg) was made with the built-in image generator for
-this profile and exported as a JPEG. The [generator](build_profile_assets.py)
-embeds it directly in each masthead. It draws the seal, waves, stars, paper
-grain, falling petals and rising steam in SVG. The portrait stays fixed.
+The built-in image generator produced the [print](lakeside.jpg) and
+[backdrop](lakeside-backdrop.jpg). The [SVG generator](build_profile_assets.py)
+embeds the print in every masthead. In the animated versions, the backdrop
+fills in the lake and keyboard as the dog nods and taps the keys. His eyelids
+move with his head. The still versions use the original open-eyed pose.
 There are no requests to an image service, tracking scripts or remote fonts.
 
 The maintenance diagram uses four numbered paper lanterns to show the
@@ -31,7 +32,7 @@ the page typography and spacing. The project icons come from the pinned
 
 | Artwork | Desktop | Mobile | Motion |
 | --- | --- | --- | --- |
-| Masthead | 1000 × 480 | 400 × 250 at 700px or below | Boat, wake, petals and steam |
+| Masthead | 1000 × 480 | 400 × 250 at 700px or below | Blinks, nods, typing, boat, wake and petals |
 | Maintenance | 1000 × 388 | 400 × 526 at 1000px or below | Still |
 
 Each layout has light and dark versions. The README only selects the animated

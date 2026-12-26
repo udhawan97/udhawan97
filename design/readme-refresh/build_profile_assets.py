@@ -13,6 +13,7 @@ ROOT = HERE.parent.parent
 OUT = ROOT / "assets" / "profile-studio"
 TYPE = json.loads((HERE / "type" / "glyphs.json").read_text())
 PRINT = base64.b64encode((HERE / "lakeside.jpg").read_bytes()).decode("ascii")
+BACKDROP = base64.b64encode((HERE / "lakeside-backdrop.jpg").read_bytes()).decode("ascii")
 
 # Tokens resolve to literal SVG paints: GitHub image proxies need no CSS or fonts.
 PALETTES = {
@@ -116,10 +117,13 @@ class Art:
 
 MOTION = """<style>
 @media (prefers-reduced-motion: no-preference) {
+  .scene { display: inline }
   .boat { animation: sail 4.4s ease-in-out infinite }
   .wake { animation: drift 3.6s linear infinite }
   .petal { animation: fall 8s linear infinite }
-  .steam { animation: rise 3.2s ease-out infinite }
+  .head { transform-origin: 502px 573px; animation: nod 8s ease-in-out infinite }
+  .lids { animation: blink 8s ease-in-out infinite }
+  .foreleg { transform-origin: 458px 855px; animation: type 8s ease-in-out infinite }
 }
 @keyframes sail {
   0%,100% { transform: translateY(-2px) rotate(-6deg) }
@@ -134,10 +138,22 @@ MOTION = """<style>
   78% { transform: translate(-325px,355px) rotate(310deg) }
   100% { opacity: 0; transform: translate(-350px,485px) rotate(460deg) }
 }
-@keyframes rise {
-  0% { opacity: 0; transform: translateY(12px) }
-  35% { opacity: .9 }
-  100% { opacity: 0; transform: translate(-10px,-35px) }
+@keyframes nod {
+  0%,100% { transform: rotate(0) }
+  11%,22% { transform: translate(3px,4px) rotate(-6deg) }
+  31%,38% { transform: translate(1px,1px) rotate(3deg) }
+  46%,64% { transform: translate(1px,6px) rotate(-5deg) }
+  74% { transform: rotate(2deg) }
+  83%,90% { transform: translate(2px,3px) rotate(-3deg) }
+}
+@keyframes blink {
+  0%,13%,16.5%,40%,43.5%,71%,74.5%,100% { transform: translateY(-32px) }
+  14%,15%,41%,42%,72%,73% { transform: translateY(0) }
+}
+@keyframes type {
+  0%,4%,8%,12%,15%,19%,24%,43%,47%,51%,56%,60%,65%,80%,84%,88%,92%,100% { transform: rotate(0) }
+  2%,10%,17%,45%,53.5%,58%,82%,90% { transform: translateX(-4px) rotate(7deg) }
+  6%,13.5%,22%,49%,63%,86% { transform: translateX(4px) rotate(5deg) }
 }
 </style>"""
 
@@ -156,25 +172,67 @@ def boat_seal(a, x, y, scale):
 </g></g>''')
 
 
+def bernedoodle(a):
+    # Trace the curls, cuff and eyes in the 768 × 960 print's coordinates.
+    a.parts.append('''<defs>
+<clipPath id="behind-dog"><path d="M311 304H690V522Q584 504 435 574Q423 597 397 613H311Z
+M254 750L368 742L395 793L458 854L450 862L290 883L265 814Z"/></clipPath>
+<radialGradient id="shadow">
+<stop stop-color="#241A20" stop-opacity=".75"/><stop offset="1" stop-color="#241A20" stop-opacity="0"/>
+</radialGradient>
+<path id="curls" d="M353 437Q345 425 361 408Q355 408 351 413Q349 397 365 394Q361 389 367 384
+Q365 395 383 390Q370 382 382 368Q377 384 398 373Q389 354 410 351Q398 355 404 367
+Q410 354 420 355Q411 345 421 337Q417 346 429 347Q429 331 441 330Q434 332 434 339
+Q444 327 454 335Q462 324 471 328Q465 318 454 329Q461 310 477 328Q492 311 505 335
+Q519 316 535 331Q528 325 519 335Q530 331 541 339Q555 342 547 331Q563 336 551 349
+Q568 342 578 354Q576 344 563 344Q581 341 580 354Q584 360 583 370C600 363 622 387 614 400
+C633 397 649 419 645 428Q643 420 638 419Q641 436 653 436C674 437 675 458 670 465
+Q679 482 670 486Q677 491 683 482Q681 499 667 495Q676 510 662 522Q655 530 662 534
+Q657 543 653 541Q652 548 643 546Q643 566 621 565Q622 572 606 576Q603 595 573 580
+Q543 604 531 581C509 591 517 564 499 584Q480 601 452 599Q432 598 425 589
+Q400 605 406 595Q399 602 388 599Q393 604 398 603C395 616 368 616 361 604
+Q352 608 345 589Q329 586 335 568Q329 569 338 556Q317 556 333 530Q328 513 343 504
+Q321 509 328 490Q328 500 337 500Q321 481 346 466Q335 451 352 439Q344 443 343 437Q347 440 353 437Z"/>
+<clipPath id="head"><use href="#curls"/></clipPath>
+<clipPath id="outline"><path d="M300 300H690V610H544V570H425V630H300Z"/></clipPath>
+<clipPath id="eyes"><path d="M393 477Q403 466 418 484Q404 506 393 477Z
+M461 467Q470 449 501 457Q495 479 464 478Z"/></clipPath>
+<clipPath id="sleeve"><path d="M285 821Q283 811 292 806Q292 794 304 792Q307 784 316 779
+Q329 749 356 753Q371 740 407 757Q432 757 452 763L461 858L380 841
+Q372 841 366 846Q352 856 341 852Q323 855 318 850Q305 852 301 845Q281 846 285 821Z"/></clipPath>
+</defs>''')
+    # Restore the lake and keyboard in the gaps left by the moving parts.
+    a.parts.append(f'<image width="768" height="960" href="data:image/jpeg;base64,{BACKDROP}" clip-path="url(#behind-dog)"/>')
+    a.parts.append('''<g class="head">
+<use href="#print" clip-path="url(#head)"/>
+<use href="#curls" clip-path="url(#outline)" fill="none" stroke="#231E20" stroke-width="1.6" stroke-linejoin="round"/>
+<g clip-path="url(#eyes)"><g class="lids">
+<path d="M390 464H420V505H390ZM460 448H504V482H460Z" fill="#332D2C"/>
+<path d="M393 479Q402 492 417 484M463 469Q480 475 501 459" fill="none" stroke="#120F13" stroke-width="5"/>
+<path d="M393 476Q402 489 417 481M463 466Q480 472 501 456" fill="none" stroke="#775445" stroke-width="2"/>
+</g></g></g>
+<ellipse cx="333" cy="844" rx="65" ry="15" fill="url(#shadow)"/>
+<g class="foreleg"><use href="#print" clip-path="url(#sleeve)"/></g>''')
+
+
 def lakeside(a, x, width, animated):
-    # The overlay uses the print's coordinates, including the rim of the tea bowl.
     a.parts.append(f'''<g transform="translate({x} 0) scale({width/768})">
-<image width="768" height="960" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{PRINT}"/>''')
+<image id="print" width="768" height="960" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{PRINT}"/>''')
     if animated:
         a.parts.append(MOTION)
-        a.parts.append('''<defs><path id="blossom" d="M0 12Q-17 0-4-13L0-8 4-13Q16 1 0 12Z" fill="#FFB59E" stroke="#943E2E" stroke-width="1.5"/></defs>
-<g stroke="#FFF3D8" stroke-width="5" stroke-linecap="round" fill="none">
-<path class="steam" d="M69 820c-29-21 25-35 1-61"/>
-<path class="steam" d="M97 820c-23-18 18-32 0-52" style="animation-delay:-1.6s"/></g>''')
+        a.parts.append('<g class="scene" display="none">')
+        bernedoodle(a)
+        a.parts.append('''<defs><path id="blossom" d="M0 12Q-17 0-4-13L0-8 4-13Q16 1 0 12Z" fill="#FFB59E" stroke="#943E2E" stroke-width="1.5"/></defs>''')
         for px, py, delay, size in [(415, 104, 0, .85), (570, 128, -3, .67),
                                     (475, 205, -5, 1), (627, 192, -7, .78)]:
             a.parts.append(f'<g transform="translate({px} {py})"><g class="petal" style="animation-delay:{delay}s"><use href="#blossom" transform="scale({size})"/></g></g>')
+        a.parts.append('</g>')
     a.parts.append('</g>')
 
 
 def masthead(theme, mobile, animated):
     w, h, left = (400, 250, 200) if mobile else (1000, 480, 616)
-    a = Art(w, h, theme, "Umang Dhawan — Chicago", "Strong chai. Quiet pagers. A paper boat rides the waves beside a Bernedoodle reviewing code on the Chicago lakefront.")
+    a = Art(w, h, theme, "Umang Dhawan — Chicago", "Fewer bugs. More walks. A paper boat rides the waves beside a Bernedoodle typing on the Chicago lakefront.")
     a.rect(0, 0, w, h, "bg")
     if mobile:
         a.display("CHICAGO", 14, 31, 18, "muted", 1.3)
@@ -195,8 +253,8 @@ def masthead(theme, mobile, animated):
         x, y, scale = (108 + n*21, 25, .7) if mobile else (162 + n*26, 44, 1)
         a.parts.append(f'<path transform="translate({x} {y}) scale({scale})" d="M0-11L2-3 10-5.5 4 0 10 5.5 2 3 0 11 -2 3 -10 5.5 -4 0 -10-5.5 -2-3Z" fill="{a.colors["accent"]}"/>')
     a.parts.append(f'''<text fill="{a.colors['ink']}" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="{25 if mobile else 46}">''' +
-                   ('<tspan x="14" y="172">Strong chai.</tspan><tspan x="14" y="200">Quiet pagers.</tspan>'
-                    if mobile else '<tspan x="38" y="390" textLength="538" lengthAdjust="spacingAndGlyphs">Strong chai. Quiet pagers.</tspan>') + '</text>')
+                   ('<tspan x="14" y="172">Fewer bugs.</tspan><tspan x="14" y="200">More walks.</tspan>'
+                    if mobile else '<tspan x="38" y="390" textLength="538" lengthAdjust="spacingAndGlyphs">Fewer bugs. More walks.</tspan>') + '</text>')
     a.paper_grain()
     lakeside(a, left, w-left, animated)
     return a.svg()

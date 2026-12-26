@@ -115,6 +115,10 @@ def main() -> None:
         if path.parent.name == "profile-studio" and not path.name.endswith("-static.svg"):
             if "@media (prefers-reduced-motion: no-preference)" not in source or "animation:" not in source:
                 failures.append(f"missing motion preference or animation: {rel}")
+            for part, action in (("head", "nod"), ("lids", "blink"), ("foreleg", "type")):
+                rule = rf"\.{part}\s*\{{[^}}]*animation:\s*{action}\b"
+                if f'class="{part}"' not in source or not re.search(rule, source) or f"@keyframes {action}" not in source:
+                    failures.append(f"missing Bernedoodle {action} animation: {rel}")
 
         if "-static.svg" in path.name:
             active_css = re.findall(r"animation\s*:\s*([^;}]+)", source)
@@ -242,6 +246,7 @@ def main() -> None:
         "checks": [
             "XML, unique IDs, and fragment references",
             "README asset existence, motion preferences and static fallbacks",
+            "Bernedoodle nod, blink and typing animations",
             "accessible SVG title and description",
             "no scripts, foreignObject, remote dependencies, or unresolved paint/font CSS variables",
             "no active animation in static siblings",

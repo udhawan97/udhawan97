@@ -71,6 +71,7 @@
   "checks": [
     "XML, unique IDs, and fragment references",
     "README asset existence, motion preferences and static fallbacks",
+    "Bernedoodle nod, blink and typing animations",
     "accessible SVG title and description",
     "no scripts, foreignObject, remote dependencies, or unresolved paint/font CSS variables",
     "no active animation in static siblings",

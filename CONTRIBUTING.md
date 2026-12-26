@@ -13,8 +13,8 @@ and links to the complete collection. This repo publishes the profile README;
 - Edit active illustrations and palette tokens in
   `design/readme-refresh/build_profile_assets.py`; regenerate their SVGs and
   `tokens.css`. Existing generators maintain archived artwork and pinned icons.
-  The masthead embeds the local `design/readme-refresh/lakeside.jpg` print.
-  If its composition changes, align the petals and steam with the new artwork.
+  The masthead uses `lakeside.jpg` and `lakeside-backdrop.jpg` in that directory.
+  If the composition changes, realign the backdrop, head, eyes, paw and petals.
   Leave the generated SVGs and the glyph table to their generators.
 - Keep light/dark and mobile/desktop variants together. Enable animation only
   for `prefers-reduced-motion: no-preference` in the README and the SVG. Keep
