@@ -22,6 +22,7 @@ MOTION = {
     "masthead": (
         ("head", "nod"), ("turn", "glance"), ("lids", "blink"), ("foreleg", "type"),
         ("left-ear", "flop"), ("right-ear", "flop"), ("viewer-lids", "viewer-blink"),
+        ("sheen", "reflect"), ("glint", "glint"),
     ),
     "maintenance": (("lantern", "sway"), ("glow", "kindle"), ("return", "carry")),
     "print-shop": (("crossing", "cross"), ("hull", "rock"), ("ripples", "ripple"), ("light", "flicker")),
@@ -120,6 +121,9 @@ def main() -> None:
             failures.append(f"remote dependency: {rel}")
         if re.search(r'(?:fill|stroke|stop-color|font-family)\s*[:=]\s*["\']?var\(--', source):
             failures.append(f"unresolved paint/font CSS variable: {rel}")
+
+        if path.parent.name == "profile-studio" and path.name.startswith("masthead-") and "katana" not in ids:
+            failures.append(f"missing katana: {rel}")
 
         if path.parent.name == "profile-studio" and not path.name.endswith("-static.svg"):
             if "@media (prefers-reduced-motion: no-preference)" not in source or "animation:" not in source:
@@ -264,7 +268,7 @@ def main() -> None:
         "checks": [
             "XML, unique IDs, and fragment references",
             "README asset existence, motion preferences and static fallbacks",
-            "Bernedoodle turn, nod, ear movement, both blinks and typing, lantern relay, print shop and paw seal animations",
+            "Bernedoodle turn, nod, ear movement, both blinks and typing, katana reflection and glint, lantern relay, print shop and paw seal animations",
             "accessible SVG title and description",
             "no scripts, foreignObject, remote dependencies, or unresolved paint/font CSS variables",
             "no active animation in static siblings",

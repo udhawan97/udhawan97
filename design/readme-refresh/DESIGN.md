@@ -9,7 +9,9 @@ The masthead keeps the stacked name from the November profile. A paper boat
 now sails inside a vermilion seal beside it. The four stars echo Chicago's
 flag. On the other side of the print a Bernedoodle types on a laptop by
 Lake Michigan. His motto is “Fewer bugs. More walks.” The repeating waves
-along the bottom pick up the pattern on his coat.
+along the bottom pick up the pattern on his coat. A sheathed katana rests
+on his desk. Light travels along the lacquer and catches the gold guard
+as he looks up.
 
 The built-in image generator produced the [print](lakeside.jpg),
 [backdrop](lakeside-backdrop.jpg), [three head poses](bernedoodle-turn.webp)
@@ -38,7 +40,7 @@ the page typography and spacing. The project icons come from the pinned
 
 | Artwork | Desktop | Mobile | Motion |
 | --- | --- | --- | --- |
-| Masthead | 1000 × 480 | 400 × 250 at 700px or below | Blinks, nods, ear flops, typing, boat, wake and petals |
+| Masthead | 1000 × 480 | 400 × 250 at 700px or below | Blinks, nods, ear flops, typing, katana glint, boat, wake and petals |
 | Project marks | 44 × 44 | Same | Folding paper, an orbit and stars |
 | Maintenance | 1000 × 388 | 400 × 526 at 1000px or below | Lanterns sway and light up in turn, then a highlight follows the return arrow |
 | Print shop | 1296 × 432 | Scales to fit | A paper boat rocks on the lake and the shop lights glow |

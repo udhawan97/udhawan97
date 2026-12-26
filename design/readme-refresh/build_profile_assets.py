@@ -130,6 +130,16 @@ MOTION = """<style>
   .left-ear { transform-origin: 65px 130px; animation: flop 12s ease-in-out infinite }
   .right-ear { transform-origin: 300px 130px; animation: flop 12s ease-in-out .07s infinite }
   .foreleg { transform-origin: 458px 855px; animation: type 12s ease-in-out infinite }
+  .sheen { animation: reflect 12s ease-in-out infinite }
+  .glint { animation: glint 12s ease-in-out infinite }
+}
+@keyframes reflect {
+  0%,34% { transform: translateX(600px) }
+  45%,100% { transform: translateX(100px) }
+}
+@keyframes glint {
+  0%,41%,46%,100% { transform: scale(0) }
+  43.5% { transform: scale(1) }
 }
 @keyframes sail {
   0%,100% { transform: translateY(-2px) rotate(-6deg) }
@@ -272,6 +282,52 @@ M201 174Q207 129 244 156Q239 185 201 174Z"/></clipPath></defs>
 <g class="foreleg"><use href="#print" clip-path="url(#sleeve)"/></g>''')
 
 
+def katana(a, animated):
+    # The reflection follows the curve of the lacquer and ends at the guard.
+    a.parts.append('''<defs>
+<linearGradient id="brass" x2="0" y2="1">
+<stop stop-color="#FFE8A1"/><stop offset=".28" stop-color="#C77A28"/>
+<stop offset=".52" stop-color="#FFDC81"/><stop offset="1" stop-color="#84441F"/>
+</linearGradient>
+<path id="saya" d="M165 896Q341 931 529 885Q542 884 539 903Q345 956 159 924Z"/>
+<clipPath id="lacquer"><use href="#saya"/></clipPath>
+<path id="cord" d="M225 924C197 951 173 925 220 920C247 908 253 933 225 924
+Q247 948 291 941M224 922Q253 939 302 935"/>
+</defs>
+<g id="katana" stroke="#241B21" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M23 890L154 917Q336 952 532 901" stroke="#47211B" stroke-width="23" opacity=".55" fill="none"/>
+<use href="#saya" fill="#101928"/>
+<path d="M167 899Q345 934 527 889L529 896Q343 940 166 913Z" fill="#314764" stroke="none"/>
+<path d="M177 901Q335 932 508 894" stroke="#97A3AC" stroke-width="2" fill="none"/>
+<path d="M346 935Q415 931 509 908" stroke="#C48036" stroke-width="2" fill="none"/>''')
+    if animated:
+        a.parts.append('''<g clip-path="url(#lacquer)" fill="#FFF2C1" stroke="none">
+<path class="sheen" opacity=".7" d="M0 881H28L-9 938H-37ZM36 881H43L6 938H-1Z"/></g>''')
+    a.parts.append(f'''<path d="M511 889L529 885Q539 883 540 898Q540 903 533 905L515 909Q517 899 511 889Z" fill="url(#brass)"/>
+<path d="M503 892L508 910M496 894L501 912" stroke="#E4AB47"/>
+<g transform="translate(468 909)" fill="#FFCF72" stroke="none">
+{''.join(f'<ellipse cy="-5" rx="2.5" ry="3.6" transform="rotate({angle})"/>' for angle in range(0, 360, 72))}
+</g>
+<g transform="translate(161 910) rotate(11)">
+<rect x="-141" y="-13" width="166" height="26" rx="5" fill="#15263B"/>
+<path fill="#FFE1A4" stroke="none" d="{' '.join(f'M{x} 0l7-6 7 6-7 6Z' for x in range(-127, -27, 17))}"/>
+<path stroke="#637084" stroke-width="2" fill="none" d="{' '.join(f'M{x} -10l6 3 6-3M{x} 10l6-3 6 3' for x in range(-126, -26, 17))}"/>
+<path fill="url(#brass)" d="M-130-13V13H-140Q-147 12-147 0T-140-13ZM-25-14H16V14H-25Z"/>
+<ellipse rx="12" ry="34" fill="url(#brass)"/>
+<ellipse cx="-3" rx="6" ry="29" fill="#714022" stroke-width="2"/>
+<path d="M-4-25Q-13-6-5 21M17-13V13M23-12V13" stroke="#FFCD65" stroke-width="2" fill="none"/>
+</g>
+<path d="M203 904L199 929 229 933 233 907Z" fill="#AE3021"/>
+<path d="M210 906L206 927M217 907L214 928M225 908L221 928" stroke="#F4773D" stroke-width="4"/>
+<g fill="none"><use href="#cord" stroke-width="9"/><use href="#cord" stroke="#D74127" stroke-width="5"/>
+<use href="#cord" stroke="#FFAD62" stroke-width="1.5" y="-1"/></g>
+<circle cx="224" cy="923" r="6" fill="url(#brass)"/>
+</g>''')
+    if animated:
+        a.parts.append('''<g transform="translate(168 882)">
+<path class="glint" transform="scale(0)" fill="#FFFBD5" d="M0-25Q2-3 23 0Q2 2 0 25Q-2 2-23 0Q-2-3 0-25Z"/></g>''')
+
+
 def lakeside(a, x, width, animated):
     a.parts.append(f'''<g transform="translate({x} 0) scale({width/768})">
 <image id="print" width="768" height="960" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{PRINT}"/>''')
@@ -280,14 +336,15 @@ def lakeside(a, x, width, animated):
         a.parts.append('<g class="scene" display="none">')
         bernedoodle(a)
         a.parts.append('</g>')
+    katana(a, animated)
     a.parts.append('</g>')
 
 
 def masthead(theme, mobile, animated):
     w, h, left = (400, 250, 200) if mobile else (1000, 480, 616)
-    a = Art(w, h, theme, "Umang Dhawan — Chicago", "Fewer bugs. More walks. A paper boat rides the waves beside a Bernedoodle typing on the Chicago lakefront.")
+    a = Art(w, h, theme, "Umang Dhawan — Chicago", "Fewer bugs. More walks. A paper boat rides the waves beside a Bernedoodle typing on the Chicago lakefront. A sheathed katana rests on his desk.")
     if animated:
-        a.description += " He looks up at you and tilts his head. His ears flop as he blinks, then he goes back to typing."
+        a.description += " The guard glints as he looks up at you and tilts his head. His ears flop as he blinks, then he goes back to typing."
     a.rect(0, 0, w, h, "bg")
     if mobile:
         a.display("CHICAGO", 14, 31, 18, "muted", 1.3)
