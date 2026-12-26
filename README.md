@@ -1,35 +1,41 @@
 <picture>
+  <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark) and (max-width: 700px)" srcset="./assets/profile-studio/masthead-mobile-dark.svg">
+  <source media="(prefers-reduced-motion: no-preference) and (max-width: 700px)" srcset="./assets/profile-studio/masthead-mobile-light.svg">
+  <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)" srcset="./assets/profile-studio/masthead-dark.svg">
+  <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/profile-studio/masthead-light.svg">
   <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="./assets/profile-studio/masthead-mobile-dark-static.svg">
   <source media="(max-width: 700px)" srcset="./assets/profile-studio/masthead-mobile-light-static.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-studio/masthead-dark-static.svg">
-  <img src="./assets/profile-studio/masthead-light-static.svg" width="100%" alt="Umang Dhawan. Product thinking. Engineering care. Chicago · consulting and open-source work.">
+  <img src="./assets/profile-studio/masthead-light-static.svg" width="100%" alt="Umang Dhawan · Chicago. Strong chai. Quiet pagers. A Bernedoodle reviews code above Lake Michigan in an Edo-inspired woodblock print.">
 </picture>
 
-I'm **Umang**, a **Senior Consultant at EY Studio+ in Chicago**. I work across product strategy, quality engineering, cloud reliability, and applied AI. Outside client work, I build open-source tools and keep improving them after the first release.
+I'm **Umang Dhawan**, a **Senior Consultant at EY Studio+** in Chicago. I lead quality engineering for **four cloud products** and help healthcare teams evaluate AI for contact centers.
 
-I like the parts that make a product dependable: a clear workflow, an honest explanation, a safe update, and a useful way back when something fails.
+I tightened release checks and standardized rollbacks, cutting deployment incidents by **20%**. The logs and dashboards I designed helped our on-call teams cut mean time to resolution by **15%**.
 
-**[LinkedIn](https://www.linkedin.com/in/umangdhawan97)** · **[Email](mailto:umangdhawan97@gmail.com)** · **[Portfolio](https://udhawan97.github.io/)**
+**[Résumé (PDF)](https://udhawan97.github.io/Umang_Dhawan_Resume_Formal.pdf)** · **[LinkedIn](https://www.linkedin.com/in/umangdhawan97)** · **[Email](mailto:umangdhawan97@gmail.com)** · **[Portfolio](https://udhawan97.github.io/)**
 
 [Work](#selected-work) / [Maintenance](#scheduled-maintenance) / [Learning](#visual-learning) / [Experience](#experience)
 
 ## Selected work
 
+After hours, I build open-source tools. My code reviewer has four paws and strong opinions about `fetch`.
+
 ### <a href="https://github.com/udhawan97/Orifold"><img src="./assets/profile-refresh/icons/orifold-static.svg" width="44" height="44" alt="Orifold source"></a> &nbsp; Orifold
 
-**Many files. One clear PDF.** A native Mac workspace for combining, reading, annotating, and signing documents. Local files, careful recovery, and the details that make a desktop app feel at home.
+**Many files. One clear PDF.** Combine documents, annotate a draft and search a scanned page without sending your paperwork off your Mac. Open-source beta.
 
 `Swift` `PDFKit` `macOS` &nbsp; [Explore](https://udhawan97.github.io/Orifold/) · [Source](https://github.com/udhawan97/Orifold)
 
 ### <a href="https://github.com/udhawan97/FolioOrb"><img src="./assets/profile-refresh/icons/folioorb-static.svg" width="44" height="44" alt="FolioOrb source"></a> &nbsp; FolioOrb
 
-**See the reasoning behind the number.** A local portfolio review tool that keeps holdings, valuation coverage, and decision history inspectable. Missing data stays visible; saved reviews preserve what was known at the time.
+**A missing price isn't zero.** FolioOrb shows which holdings a valuation includes and which it leaves out. A saved review preserves what you knew when you made the decision.
 
 `Python` `FastAPI` `SQLite` &nbsp; [Explore](https://udhawan97.github.io/FolioOrb/) · [Source](https://github.com/udhawan97/FolioOrb)
 
 ### <a href="https://github.com/udhawan97/Codemble"><img src="./assets/profile-refresh/icons/codemble-static.svg" width="44" height="44" alt="Codemble source"></a> &nbsp; Codemble
 
-**Find your way through unfamiliar code.** Explore a real codebase as a galaxy or diagram, follow its structure, and check your understanding. The parser's evidence sets the boundary for what the map claims.
+**What breaks if I change this file?** Explore a local codebase as a galaxy or diagram, trace dependencies the parser can prove, then test your understanding with short challenges.
 
 `Python` `JavaScript` `Code analysis` &nbsp; [Explore](https://udhawan97.github.io/Codemble/) · [Source](https://github.com/udhawan97/Codemble)
 
@@ -42,7 +48,7 @@ I like the parts that make a product dependable: a clear workflow, an honest exp
 - **[Dusori](https://github.com/udhawan97/Dusori)** — turn scattered sources into cited research briefs.
 - **[Nindova](https://github.com/udhawan97/Nindova)** — private, finite games with deliberate stopping points.
 - **[Vidha](https://github.com/udhawan97/Vidha)** — rehearse contingency plans with synthetic data in a local pre-alpha prototype.
-- **[PalDawn](https://github.com/udhawan97/PalDawn)** — source-linked conceptual disease journeys, with anatomy work held for qualified medical review.
+- **[PalDawn](https://github.com/udhawan97/PalDawn)** — explore disease pathways with linked sources. Educational content awaits medical review.
 
 Each repository documents its current scope, installation options, and limitations.
 
@@ -50,65 +56,67 @@ Each repository documents its current scope, installation options, and limitatio
 
 ## Scheduled maintenance
 
-I organize recurring AI-assisted development into four roles. The point is to keep useful work moving, verify what actually landed, and turn recurring mistakes into better tests and instructions.
+I split recurring AI-assisted work into four jobs. When a bug slips past a check, I want the next run to catch it.
 
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 1000px)" srcset="./assets/profile-studio/maintenance-mobile-dark-static.svg">
   <source media="(max-width: 1000px)" srcset="./assets/profile-studio/maintenance-mobile-light-static.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-studio/maintenance-dark-static.svg">
-  <img src="./assets/profile-studio/maintenance-light-static.svg" width="100%" alt="Four maintenance roles form a feedback loop: Daily Elf finds upkeep, Mobster builds a slice, Auditor challenges the evidence, and CAPO reconciles progress and carries lessons back into tests and guidance. These are responsibilities, not live run statuses.">
+  <img src="./assets/profile-studio/maintenance-light-static.svg" width="100%" alt="Four lanterns represent the maintenance roles. Lessons from each review feed back into tests and guidance.">
 </picture>
 
-- **Daily Elf · upkeep.** Find a worthwhile small fix, check recent work, and leave a clear handoff.
-- **Mobster at Work · delivery.** Build a bounded feature or repair, with acceptance criteria and tests.
-- **Auditor · challenge.** Check behavior, look for regressions, and verify that results match the evidence.
-- **CAPO · continuity.** Reconcile the work, prioritize blockers, finish ready phases, and qualify useful changes for release.
+- **Daily Elf** finds small fixes and checks what others are already working on.
+- **Mobster at Work** builds one change and writes tests for it.
+- **Auditor** tries to reproduce the result and checks for regressions.
+- **CAPO** checks what landed and turns lessons into better tests and instructions.
 
-**I set the direction and permissions.** The workflow preserves active work, uses disposable test data, and keeps repository checks and required reviews in place. A source merge, a verified installer, and a published release are separate milestones. Lessons feed back into the next run.
+**I set the scope and permissions.** The agents use disposable test data and follow each repo's checks and review rules. I track source merges, installer verification and publication separately.
 
 ### Follow the evidence
 
-- **[Nimanto security release](https://github.com/udhawan97/Nimanto/releases/tag/v0.10.1)** — input and local-access boundaries, dependency repairs, and published dependency-inventory checksums.
-- **[FolioOrb comparison service](https://github.com/udhawan97/FolioOrb/pull/124)** — saved review bundles compared without changing portfolio data. Independent agent review caught a calculation bug before merge, despite passing CI.
-- **[FolioOrb valuation consistency](https://github.com/udhawan97/FolioOrb/pull/114)** — explain partial financial data consistently across review surfaces.
+- **[The bug that passed CI](https://github.com/udhawan97/FolioOrb/pull/124)** — an agent review caught a calculation that inherited the caller's decimal settings. I isolated the arithmetic and added regression tests before merging.
+- **[FolioOrb valuation checks](https://github.com/udhawan97/FolioOrb/pull/114)** — a review now explains which records it excluded, even when every current holding has a price.
+- **[Nimanto security release](https://github.com/udhawan97/Nimanto/releases/tag/v0.10.1)** — tightened local file access and published checksums for the dependency inventories.
 
-**[Agent Toolkit](https://github.com/udhawan97/agent-toolkit)** packages reusable playbooks and tooling for Codex and Claude Code. It keeps setup, permissions, and cleanup understandable. [Browse the workflows](https://github.com/udhawan97/agent-toolkit#what-you-get).
+**[Agent Toolkit](https://github.com/udhawan97/agent-toolkit)** packages my reusable workflows for Codex and Claude Code. [Browse the toolkit](https://github.com/udhawan97/agent-toolkit#what-you-get).
 
 ## Visual learning
 
-**[Learnings via Graphics](https://github.com/udhawan97/learnings-via-graphics)** is my beginner-friendly visual newsletter: make a prediction, reveal an explanation, and follow accessible sources or a short video to go deeper. Topics rotate across engineering, frontier technology, everyday life, and work & money.
+I write **[Learnings via Graphics](https://github.com/udhawan97/learnings-via-graphics)**, a visual newsletter where you take a guess before I explain how something works.
 
-**Try a 20-second question.** Two paths rise 40 metres. One spans 100 metres horizontally; the other spans 400. Which has the gentler average grade?
+**One order or two?** You order 15 prints of the Bernedoodle above. Checkout times out. The shop remembers each order key for 24 hours. Five minutes later, do you retry the same order with the original key or a fresh one?
 
 <details>
 <summary><strong>Reveal the answer</strong></summary>
 
-The 400-metre path: its average grade is 10%, compared with 40% for the shorter path. The footing still needs a separate check.
+**Reuse the original key.** If the shop saved your order but the reply got lost, it can return the original confirmation. A fresh key could leave you with 30 Bernedoodles. This is how an *idempotency key* keeps a retry from doubling the order.
 
-[See the illustrated contour lesson](https://github.com/udhawan97/learnings-via-graphics/blob/main/editions/2026-11-15-reading-contours/brief.md) · [Try the three-story issue](https://github.com/udhawan97/learnings-via-graphics/blob/main/issues/2026-11-15.md)
+[Trace the retry](https://github.com/udhawan97/learnings-via-graphics/blob/main/editions/2026-11-17-idempotency-key/brief.md) · [Try both print-shop puzzles](https://github.com/udhawan97/learnings-via-graphics/blob/main/issues/2026-12-23.md)
 
 </details>
 
-[Browse the library](https://github.com/udhawan97/learnings-via-graphics/blob/main/archive.md). Briefs and answer reveals open on GitHub; the full interactive guides run locally from the downloaded source.
+[Browse the library](https://github.com/udhawan97/learnings-via-graphics/blob/main/archive.md) on GitHub. The full interactive guides run locally.
 
 ## Experience
 
 **EY Studio+ · Senior Consultant · 2025–present**<br>
-Cloud quality leadership, observability, and applied AI strategy.
+I manage deployments, validate features and take on-call shifts. I also compared contact center AI options for two Fortune 500 healthcare clients.
 
 **EY · Consultant · 2022–2025**<br>
-Quality and performance engineering; federal cloud delivery.
+Led quality engineering for an order fulfillment rollout across **100+ locations**. Built regression tests with Kotlin and Appium, benchmarked shipping APIs with JMeter and coordinated federal cloud delivery.
 
 **SAP America · IT Leadership Intern · 2021**<br>
-SAFe product delivery with teams in Germany, the US, and India.
+Facilitated design workshops with **50+ stakeholders** and helped teams in Germany, the US and India plan releases.
+
+**Cloud & observability** · AWS · Azure · Grafana · AppDynamics
 
 **MS, Information Systems** · Kelley School of Business<br>
 **BS, Informatics** · Indiana University
 
 ---
 
-If you're working on a difficult product or an engineering problem that needs careful follow-through, I'd like to hear about it.
+**Follow me here** for open-source tools, visual puzzles and the occasional bug that passed every test. Hiring for quality engineering, cloud reliability or applied AI? I'd love to hear what you're building.
 
 **[Let's connect](https://www.linkedin.com/in/umangdhawan97)** · **[Send a note](mailto:umangdhawan97@gmail.com)**
 
-<sub>Built for GitHub, with original vector artwork. [Design notes](design/readme-refresh/DESIGN.md) · [Maintenance guide](CONTRIBUTING.md)</sub>
+<sub>[Behind the artwork](design/readme-refresh/DESIGN.md) · [Maintenance guide](CONTRIBUTING.md)</sub>

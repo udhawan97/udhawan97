@@ -1,6 +1,6 @@
 {
-  "checked_date_chicago": "2026-11-25",
-  "scope": "Public documentation claims; not native product acceptance",
+  "checked_date_chicago": "2026-12-26",
+  "scope": "Public product documentation, source changes and owner-published career information",
   "repositories": [
     {
       "repository": "udhawan97/Codemble",
@@ -14,12 +14,12 @@
     },
     {
       "repository": "udhawan97/FolioOrb",
-      "readme_blob_sha": "b0fca95e6ddc1cbf0ff2f38c592b9b99e1b717a4",
+      "readme_blob_sha": "fd39457c6c88c99fef86fc4179d9ac223d55d8f1",
       "url": "https://github.com/udhawan97/FolioOrb#readme"
     },
     {
       "repository": "udhawan97/Golavo",
-      "readme_blob_sha": "d48881d0a3f886e5c842ee9c87758a2f8f7d6ca4",
+      "readme_blob_sha": "00ea02b322079aa8accb75da4e631ed369534fb0",
       "url": "https://github.com/udhawan97/Golavo#readme"
     },
     {
@@ -29,12 +29,12 @@
     },
     {
       "repository": "udhawan97/Nindova",
-      "readme_blob_sha": "25047b826b0fd18ab810c77a2802041d673fd824",
+      "readme_blob_sha": "e79143e792e27afb422125e5f5ffab4b0d569c8a",
       "url": "https://github.com/udhawan97/Nindova#readme"
     },
     {
       "repository": "udhawan97/Orifold",
-      "readme_blob_sha": "f1695034515597529ad35e524cb21cbf77448f4f",
+      "readme_blob_sha": "3ceeac9bf612ca6faba4c8d22b2e75da20300d77",
       "url": "https://github.com/udhawan97/Orifold#readme"
     },
     {
@@ -54,19 +54,27 @@
     },
     {
       "repository": "udhawan97/agent-toolkit",
-      "readme_blob_sha": "2b456e0eaccc555e1612232e2b86e5d509221c75",
+      "readme_blob_sha": "94067a9c570588cbeb0453c56451e4daf80b74a0",
       "url": "https://github.com/udhawan97/agent-toolkit#readme"
     },
     {
       "repository": "udhawan97/learnings-via-graphics",
-      "readme_blob_sha": "0365016db4c70857daba7dfe544adf95065cdd01",
+      "readme_blob_sha": "04131c2c0f0584fabf23461b009cf972f98e6e45",
       "url": "https://github.com/udhawan97/learnings-via-graphics#readme"
     }
   ],
   "proof_links": [
     "https://github.com/udhawan97/Nimanto/releases/tag/v0.10.1",
     "https://github.com/udhawan97/FolioOrb/pull/114",
-    "https://github.com/udhawan97/FolioOrb/pull/124"
+    "https://github.com/udhawan97/FolioOrb/pull/124",
+    "https://github.com/udhawan97/learnings-via-graphics/blob/main/issues/2026-12-23.md",
+    "https://github.com/udhawan97/learnings-via-graphics/blob/main/editions/2026-11-17-idempotency-key/brief.md"
   ],
-  "owner_facts": "Employment and education carried forward from original profile README at abc505e5762d0b434dcff58449cd82a8bca49cbb."
+  "owner_facts": {
+    "repository": "udhawan97/udhawan97.github.io",
+    "formal_resume_blob_sha": "9e40af5384d900fcc721557a5eeb0dafef6c4e4f",
+    "modern_resume_blob_sha": "79df68f98d55291b90f659e549fc765cc88991d7",
+    "url": "https://udhawan97.github.io/Umang_Dhawan_Resume_Formal.pdf",
+    "coverage": "Employment, skills, education, four cloud products, 20% fewer deployment incidents, 15% lower mean time to resolution, two healthcare clients, 100+ locations and 50+ workshop stakeholders."
+  }
 }

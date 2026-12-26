@@ -13,10 +13,13 @@ and links to the complete collection. This repo publishes the profile README;
 - Edit active illustrations and palette tokens in
   `design/readme-refresh/build_profile_assets.py`; regenerate their SVGs and
   `tokens.css`. Existing generators maintain archived artwork and pinned icons.
-  Do not hand-edit generated SVGs or the glyph table.
-- Keep light/dark and mobile/desktop variants together. All active artwork is
-  static, so reduced motion needs no animation fallback. Retain useful image alt
-  text, SVG titles/descriptions and selectable explanations next to diagrams.
+  The masthead embeds the local `design/readme-refresh/lakeside.jpg` print.
+  If its composition changes, align the petals and steam with the new artwork.
+  Leave the generated SVGs and the glyph table to their generators.
+- Keep light/dark and mobile/desktop variants together. Enable animation only
+  for `prefers-reduced-motion: no-preference` in the README and the SVG. Keep
+  the static fallbacks, useful alt text, SVG titles and descriptions, and
+  selectable explanations next to diagrams.
 - Describe automation responsibilities as responsibilities. Verify any new
   completion claim against a concrete PR, release or run; do not imply that CI
   proves native acceptance or that agent review is independent human approval.
@@ -66,5 +69,6 @@ The builder uses GitHub's Markdown API; its optional offline fallback requires
 
 Check section navigation, collection expansion, project links, and image loading.
 Review narrow and wide layouts, light and dark themes, and reduced motion.
-The gallery controls select artwork variants; they do not emulate Safari's
-native media preferences. Finish by checking the published GitHub profile.
+The gallery controls select artwork files. Safari's own motion preference
+still applies inside animated SVGs. Check both the moving boat and the still
+fallback on the published GitHub profile.

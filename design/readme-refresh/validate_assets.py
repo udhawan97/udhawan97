@@ -112,6 +112,10 @@ def main() -> None:
         if re.search(r'(?:fill|stroke|stop-color|font-family)\s*[:=]\s*["\']?var\(--', source):
             failures.append(f"unresolved paint/font CSS variable: {rel}")
 
+        if path.parent.name == "profile-studio" and not path.name.endswith("-static.svg"):
+            if "@media (prefers-reduced-motion: no-preference)" not in source or "animation:" not in source:
+                failures.append(f"missing motion preference or animation: {rel}")
+
         if "-static.svg" in path.name:
             active_css = re.findall(r"animation\s*:\s*([^;}]+)", source)
             has_global_stop = re.search(r"animation\s*:\s*none\s*!important", source) is not None
@@ -142,8 +146,8 @@ def main() -> None:
             failures.append(f"missing legacy variant: {path.relative_to(ROOT)}")
 
     expected_profile = {
-        ROOT / "assets" / "profile-studio" / f"{family}{mobile}-{theme}-static.svg"
-        for family in ("masthead", "maintenance")
+        ROOT / "assets" / "profile-studio" / f"{family}{mobile}-{theme}{suffix}.svg"
+        for family, suffix in (("masthead", ""), ("masthead", "-static"), ("maintenance", "-static"))
         for mobile in ("", "-mobile")
         for theme in ("dark", "light")
     }
@@ -200,11 +204,13 @@ def main() -> None:
         warnings.append("rsvg-convert unavailable; raster validation skipped")
 
     readme = README.read_text()
-    # The new art is static in every theme and viewport, including reduced motion.
-    # Keep validating archived assets above without requiring them on the profile.
     for path in sorted(expected_profile):
-        if f'./{path.relative_to(ROOT)}' not in readme:
-            failures.append(f"README missing static profile source: {path.name}")
+        if path not in referenced:
+            failures.append(f"README missing profile source: {path.name}")
+        if not path.name.endswith("-static.svg"):
+            source = next((line for line in readme.splitlines() if path.name in line), "")
+            if "(prefers-reduced-motion: no-preference)" not in source:
+                failures.append(f"animated source missing motion preference: {path.name}")
 
     preview = HERE / "preview.html"
     node = shutil.which("node")
@@ -235,7 +241,7 @@ def main() -> None:
         "palette_contrast_ratios": contrast_results,
         "checks": [
             "XML, unique IDs, and fragment references",
-            "README asset existence and reduced-motion variants",
+            "README asset existence, motion preferences and static fallbacks",
             "accessible SVG title and description",
             "no scripts, foreignObject, remote dependencies, or unresolved paint/font CSS variables",
             "no active animation in static siblings",
