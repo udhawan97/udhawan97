@@ -14,6 +14,8 @@ OUT = ROOT / "assets" / "profile-studio"
 TYPE = json.loads((HERE / "type" / "glyphs.json").read_text())
 PRINT = base64.b64encode((HERE / "lakeside.jpg").read_bytes()).decode("ascii")
 BACKDROP = base64.b64encode((HERE / "lakeside-backdrop.jpg").read_bytes()).decode("ascii")
+TURN = base64.b64encode((HERE / "bernedoodle-turn.webp").read_bytes()).decode("ascii")
+SHOP = base64.b64encode((HERE / "print-shop.jpg").read_bytes()).decode("ascii")
 
 # Tokens resolve to literal SVG paints: GitHub image proxies need no CSS or fonts.
 PALETTES = {
@@ -22,7 +24,7 @@ PALETTES = {
     "dark": dict(bg="#0E2037", panel="#173551", ink="#FFEDCF", muted="#EDC481",
                  rule="#BE8C54", accent="#C23A1E", accent_ink="#FFF2D4"),
 }
-FAMILIES = ("masthead", "maintenance")
+FAMILIES = ("masthead", "maintenance", "print-shop", "paw-seal")
 FONTS = {"label": "Arial, Helvetica, sans-serif"}
 
 
@@ -121,9 +123,10 @@ MOTION = """<style>
   .boat { animation: sail 4.4s ease-in-out infinite }
   .wake { animation: drift 3.6s linear infinite }
   .petal { animation: fall 8s linear infinite }
-  .head { transform-origin: 502px 573px; animation: nod 8s ease-in-out infinite }
-  .lids { animation: blink 8s ease-in-out infinite }
-  .foreleg { transform-origin: 458px 855px; animation: type 8s ease-in-out infinite }
+  .head { transform-origin: 502px 578px; animation: nod 12s ease-in-out infinite }
+  .turn { animation: glance 12s step-end infinite }
+  .lids { animation: blink 12s ease-in-out infinite }
+  .foreleg { transform-origin: 458px 855px; animation: type 12s ease-in-out infinite }
 }
 @keyframes sail {
   0%,100% { transform: translateY(-2px) rotate(-6deg) }
@@ -140,20 +143,28 @@ MOTION = """<style>
 }
 @keyframes nod {
   0%,100% { transform: rotate(0) }
-  11%,22% { transform: translate(3px,4px) rotate(-6deg) }
-  31%,38% { transform: translate(1px,1px) rotate(3deg) }
-  46%,64% { transform: translate(1px,6px) rotate(-5deg) }
-  74% { transform: rotate(2deg) }
-  83%,90% { transform: translate(2px,3px) rotate(-3deg) }
+  8%,16%,68%,79% { transform: translate(3px,4px) rotate(-6deg) }
+  21%,84% { transform: rotate(2deg) }
+  28%,39%,90%,95% { transform: translate(1px,4px) rotate(-4deg) }
+  41.5%,64.5% { transform: rotate(0) }
+  45%,49%,62% { transform: translate(5px,-11px) rotate(3deg) }
+  53% { transform: translate(6px,-10px) rotate(16deg) }
+  55%,59% { transform: translate(6px,-10px) rotate(14deg) }
+}
+@keyframes glance {
+  0%,64.5% { transform: translateX(0) }
+  41.5%,63.5% { transform: translateX(-364px) }
+  42.5%,62.5% { transform: translateX(-728px) }
+  43.5% { transform: translateX(-1092px) }
 }
 @keyframes blink {
-  0%,13%,16.5%,40%,43.5%,71%,74.5%,100% { transform: translateY(-32px) }
-  14%,15%,41%,42%,72%,73% { transform: translateY(0) }
+  0%,9%,11.5%,27%,29.5%,40%,66%,82%,84.5%,100% { transform: translateY(-32px) }
+  9.8%,10.5%,27.8%,28.5%,41%,65%,82.8%,83.5% { transform: translateY(0) }
 }
 @keyframes type {
-  0%,4%,8%,12%,15%,19%,24%,43%,47%,51%,56%,60%,65%,80%,84%,88%,92%,100% { transform: rotate(0) }
-  2%,10%,17%,45%,53.5%,58%,82%,90% { transform: translateX(-4px) rotate(7deg) }
-  6%,13.5%,22%,49%,63%,86% { transform: translateX(4px) rotate(5deg) }
+  0%,3%,6%,9%,11%,14%,17%,23%,26%,29%,32%,35%,39%,66%,69%,72%,75%,78%,81%,86%,89%,92%,95%,100% { transform: rotate(0) }
+  1.5%,7.5%,12.5%,24.5%,30.5%,37%,67.5%,73.5%,79.5%,87.5%,93.5% { transform: translateX(-4px) rotate(7deg) }
+  4.5%,10%,15.5%,27.5%,33.5%,70.5%,76.5%,90.5% { transform: translateX(4px) rotate(5deg) }
 }
 </style>"""
 
@@ -194,6 +205,7 @@ Q400 605 406 595Q399 602 388 599Q393 604 398 603C395 616 368 616 361 604
 Q352 608 345 589Q329 586 335 568Q329 569 338 556Q317 556 333 530Q328 513 343 504
 Q321 509 328 490Q328 500 337 500Q321 481 346 466Q335 451 352 439Q344 443 343 437Q347 440 353 437Z"/>
 <clipPath id="head"><use href="#curls"/></clipPath>
+<clipPath id="pose"><rect x="320" y="294" width="364" height="364"/></clipPath>
 <clipPath id="outline"><path d="M300 300H690V610H544V570H425V630H300Z"/></clipPath>
 <clipPath id="eyes"><path d="M393 477Q403 466 418 484Q404 506 393 477Z
 M461 467Q470 449 501 457Q495 479 464 478Z"/></clipPath>
@@ -203,14 +215,22 @@ Q372 841 366 846Q352 856 341 852Q323 855 318 850Q305 852 301 845Q281 846 285 821
 </defs>''')
     # Restore the lake and keyboard in the gaps left by the moving parts.
     a.parts.append(f'<image width="768" height="960" href="data:image/jpeg;base64,{BACKDROP}" clip-path="url(#behind-dog)"/>')
-    a.parts.append('''<g class="head">
+    # Let petals drift behind the curls so they never cover his eyes.
+    a.parts.append('''<defs><path id="blossom" d="M0 12Q-17 0-4-13L0-8 4-13Q16 1 0 12Z" fill="#FFB59E" stroke="#943E2E" stroke-width="1.5"/></defs>''')
+    for px, py, delay, size in [(415, 104, 0, .85), (570, 128, -3, .67),
+                                (475, 205, -5, 1), (627, 192, -7, .78)]:
+        a.parts.append(f'<g transform="translate({px} {py})"><g class="petal" style="animation-delay:{delay}s"><use href="#blossom" transform="scale({size})"/></g></g>')
+    # The working head and three turn drawings share a single 364-unit frame.
+    a.parts.append('''<g class="head"><g clip-path="url(#pose)"><g class="turn">
 <use href="#print" clip-path="url(#head)"/>
 <use href="#curls" clip-path="url(#outline)" fill="none" stroke="#231E20" stroke-width="1.6" stroke-linejoin="round"/>
 <g clip-path="url(#eyes)"><g class="lids">
 <path d="M390 464H420V505H390ZM460 448H504V482H460Z" fill="#332D2C"/>
 <path d="M393 479Q402 492 417 484M463 469Q480 475 501 459" fill="none" stroke="#120F13" stroke-width="5"/>
 <path d="M393 476Q402 489 417 481M463 466Q480 472 501 456" fill="none" stroke="#775445" stroke-width="2"/>
-</g></g></g>
+</g></g>''')
+    a.parts.append(f'<image x="684" y="298" width="1092" height="364" href="data:image/webp;base64,{TURN}"/>')
+    a.parts.append('''</g></g></g>
 <ellipse cx="333" cy="844" rx="65" ry="15" fill="url(#shadow)"/>
 <g class="foreleg"><use href="#print" clip-path="url(#sleeve)"/></g>''')
 
@@ -222,10 +242,6 @@ def lakeside(a, x, width, animated):
         a.parts.append(MOTION)
         a.parts.append('<g class="scene" display="none">')
         bernedoodle(a)
-        a.parts.append('''<defs><path id="blossom" d="M0 12Q-17 0-4-13L0-8 4-13Q16 1 0 12Z" fill="#FFB59E" stroke="#943E2E" stroke-width="1.5"/></defs>''')
-        for px, py, delay, size in [(415, 104, 0, .85), (570, 128, -3, .67),
-                                    (475, 205, -5, 1), (627, 192, -7, .78)]:
-            a.parts.append(f'<g transform="translate({px} {py})"><g class="petal" style="animation-delay:{delay}s"><use href="#blossom" transform="scale({size})"/></g></g>')
         a.parts.append('</g>')
     a.parts.append('</g>')
 
@@ -233,6 +249,8 @@ def lakeside(a, x, width, animated):
 def masthead(theme, mobile, animated):
     w, h, left = (400, 250, 200) if mobile else (1000, 480, 616)
     a = Art(w, h, theme, "Umang Dhawan — Chicago", "Fewer bugs. More walks. A paper boat rides the waves beside a Bernedoodle typing on the Chicago lakefront.")
+    if animated:
+        a.description += " He looks up at you, tilts his head and goes back to typing."
     a.rect(0, 0, w, h, "bg")
     if mobile:
         a.display("CHICAGO", 14, 31, 18, "muted", 1.3)
@@ -260,8 +278,11 @@ def masthead(theme, mobile, animated):
     return a.svg()
 
 
-def lantern(a, x, y, number):
+def lantern(a, x, y, number, animated):
     c = a.colors
+    if animated:
+        a.parts.append(f'''<g class="lantern" style="transform-origin:{x}px {y}px;animation-delay:{-number*.5}s">
+<circle class="glow" cx="{x}" cy="{y+41}" r="56" opacity="0" fill="url(#amber)" style="animation-delay:{(number-1)*1.5}s"/>''')
     a.parts.append(f'''<g transform="translate({x} {y})" stroke="#301E1C" stroke-width="2">
 <path d="M-12 12L0 0 12 12" stroke="{c['ink']}" fill="none"/>
 <path d="M-4 73L-7 89H7L4 73Z" fill="{c['rule']}" stroke="none"/>
@@ -270,14 +291,37 @@ def lantern(a, x, y, number):
 <path d="M-16 11H16V17H-16ZM-16 66H16V73H-16Z" fill="#182537"/>
 <path d="M-22 30Q-26 40-23 48" stroke="{c['accent_ink']}" stroke-width="3" opacity=".45" fill="none"/></g>''')
     a.display(f"0{number}", x, y+49, 22, "accent_ink", center=True)
+    if animated:
+        a.parts.append('</g>')
 
 
-def maintenance(theme, mobile):
+def maintenance(theme, mobile, animated):
     w, h = (400, 526) if mobile else (1000, 388)
     a = Art(w, h, theme, "Make the next run better",
             "Four paper lanterns mark upkeep, delivery, review and follow-through. Each review feeds the next run's tests and guidance.")
     a.rect(0, 0, w, h, "bg")
     a.paper_grain()
+    if animated:
+        a.parts.append('''<defs><radialGradient id="amber">
+<stop offset=".4" stop-color="#FFA025"/><stop offset="1" stop-color="#FFAE32" stop-opacity="0"/>
+</radialGradient></defs>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .lantern { animation: sway 4.6s ease-in-out infinite }
+  .glow { animation: kindle 8s ease-in-out infinite }
+  .return { animation: carry 8s linear infinite }
+}
+@keyframes sway {
+  0%,100% { transform: rotate(-4deg) }
+  50% { transform: rotate(5deg) }
+}
+@keyframes kindle { 0%,26%,100% { opacity: 0 } 12% { opacity: .95 } }
+@keyframes carry {
+  0%,75% { stroke-dashoffset: 9; opacity: 0 }
+  76%,99% { opacity: 1 }
+  100% { stroke-dashoffset: -100; opacity: 0 }
+}
+</style>''')
     roles = [("Daily Elf", "Find a small fix."), ("Mobster", "Build the change."),
              ("Auditor", "Check the result."), ("CAPO", "Update the tests.")]
     if mobile:
@@ -286,23 +330,94 @@ def maintenance(theme, mobile):
         a.line(55, 99, 55, 456, "muted", 2)
         for i, (role, job) in enumerate(roles):
             y = 99 + i*89
-            lantern(a, 55, y, i+1)
+            lantern(a, 55, y, i+1, animated)
             a.display("Mobster at Work" if i == 1 else role, 107, y+36, 29)
             a.label(job, 107, y+64, 21)
-        a.parts.append(f'<path d="M55 456V470H368V135H338l10-8m-10 8 10 8" fill="none" stroke="{a.colors["muted"]}" stroke-width="2"/>')
-        a.waves(w, 29, .6)
+        route = "M55 456V470H368V135H338l10-8m-10 8 10 8"
     else:
         a.display("AFTER THE COMMIT", 500, 38, 21, "muted", 2, center=True)
         a.display("Make the next run better.", 500, 95, 56, center=True)
         a.parts.append(f'<path d="M0 95Q500 175 1000 95" fill="none" stroke="{a.colors["muted"]}" stroke-width="2"/>')
         for i, (role, job) in enumerate(roles):
             x = 125 + 250*i
-            lantern(a, x, 113 if i in (0, 3) else 133, i+1)
+            lantern(a, x, 113 if i in (0, 3) else 133, i+1, animated)
             a.display(role, x, 259, 37, center=True)
             a.label(job, x, 289, 22, center=True)
-        a.parts.append(f'<path d="M876 304V329H720M280 329H125V304l-8 10m8-10 8 10" fill="none" stroke="{a.colors["muted"]}" stroke-width="2"/>')
+        route = "M876 304V329H720M280 329H125V304l-8 10m8-10 8 10"
+    a.parts.append(f'<path d="{route}" fill="none" stroke="{a.colors["muted"]}" stroke-width="2"/>')
+    if animated:
+        a.parts.append(f'<path class="return" d="{route}" pathLength="100" fill="none" stroke="#E65B30" stroke-width="4" stroke-dasharray="8 110" stroke-linecap="round" opacity="0"/>')
+    if not mobile:
         a.label("Lessons go back into tests and guidance", 500, 336, 21, center=True)
-        a.waves(w, 27, .8)
+    a.waves(w, 29 if mobile else 27, .6 if mobile else .8)
+    return a.svg()
+
+
+def print_shop(animated):
+    a = Art(1296, 432, "light", "The lakeside print shop",
+            "A folded paper boat floats between Bernedoodle prints and a lantern-lit shop in Chicago.")
+    a.parts.append(f'<image width="1296" height="432" href="data:image/jpeg;base64,{SHOP}"/>')
+    if animated:
+        a.parts.append('''<style>
+@media (prefers-reduced-motion: no-preference) {
+  .crossing { animation: cross 13s ease-in-out -3s infinite alternate }
+  .hull { animation: rock 3.2s ease-in-out infinite }
+  .ripples { animation: ripple 2.4s ease-in-out infinite alternate }
+  .light { animation: flicker 4s ease-in-out infinite alternate }
+}
+@keyframes cross {
+  from { transform: translate(-128px,10px) }
+  to { transform: translate(135px,-12px) }
+}
+@keyframes rock {
+  0%,100% { transform: translateY(3px) rotate(-3deg) }
+  50% { transform: translateY(-4px) rotate(4deg) }
+}
+@keyframes ripple { to { transform: scaleX(1.25); opacity: .35 } }
+@keyframes flicker { from { opacity: .06 } to { opacity: .62 } }
+</style>
+<defs><radialGradient id="light">
+<stop stop-color="#FFE891"/><stop offset="1" stop-color="#FF991F" stop-opacity="0"/>
+</radialGradient></defs>
+<g fill="url(#light)" opacity=".9">
+<circle class="light" opacity="0" cx="1010" cy="190" r="48"/>
+<circle class="light" opacity="0" cx="1235" cy="166" r="61" style="animation-delay:-3s"/>
+</g>''')
+    a.parts.append('''<g transform="translate(607 353)"><g class="crossing">
+<ellipse cy="5" rx="55" ry="6" fill="#0C203F" opacity=".7"/>
+<g class="hull" stroke="#2B2430" stroke-width="2.5" stroke-linejoin="round">
+<path fill="#D99654" d="M-76-39L-41 1H41L76-39 0-22Z"/>
+<path fill="#FFE9BC" d="M-45-12L0-71 45-12 0-4Z"/>
+<path fill="#F2B771" d="M0-71L45-12 7-5Z"/>
+<path fill="#FFDB98" d="M-76-39L41 1H-41Z"/>
+<path fill="#FFF2CA" d="M76-39L-41 1H41Z"/>
+<circle cx="-10" cy="-36" r="8" stroke="none" fill="#C93820"/>
+</g>
+<path class="ripples" d="M-82 6q24-5 47 0t40 0m8 1q17-5 32-2t32 0M-39 15q16-3 33 0t36 0" stroke="#FFDB94" stroke-width="3" stroke-linecap="round" fill="none"/>
+</g></g>''')
+    return a.svg()
+
+
+def paw_seal(animated):
+    a = Art(1000, 76, "light", "Paw seal", "A vermilion paw print between golden clouds.")
+    if animated:
+        a.parts.append('''<style>
+@media (prefers-reduced-motion: no-preference) {
+  .mist { animation: breeze 5s ease-in-out infinite alternate }
+}
+@keyframes breeze { to { transform: translateX(25px) } }
+</style>''')
+    a.parts.append('''<defs><g id="cloud" fill="#C18A42">
+<path d="M0 37H447V39H0Z"/>
+<g class="mist"><path d="M239 32h46a4 4 0 0 0 0-8h-5a3 3 0 0 1 0-6h68a3 3 0 0 1 0 6h-18a4 4 0 0 0 0 8h67a3 3 0 0 1 0 6H239a3 3 0 0 1 0-6Z"/>
+<rect x="331" y="47" width="87" height="6" rx="3"/><rect x="175" y="32" width="44" height="6" rx="3"/></g></g></defs>
+<use href="#cloud"/><use href="#cloud" transform="translate(1000 76) rotate(180)"/>
+<g transform="translate(500 38) rotate(-10)" fill="#FFF0CD">
+<circle r="36" fill="#BD3926"/><circle r="32" fill="none" stroke="#FFF0CD" stroke-width="1.6"/>
+<path d="M0-3C-7-3-20 11-14 16S-3 16 0 16S9 21 14 16S7-3 0-3Z"/>
+<ellipse cx="-7" cy="-14" rx="5" ry="7"/><ellipse cx="7" cy="-14" rx="5" ry="7"/>
+<ellipse cx="-18" cy="-4" rx="4" ry="6" transform="rotate(-24 -18 -4)"/>
+<ellipse cx="18" cy="-4" rx="4" ry="6" transform="rotate(24 18 -4)"/></g>''')
     return a.svg()
 
 
@@ -310,19 +425,23 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     write_tokens()
     records = []
+
+    def write(name, svg, motion, theme=None, mobile=None):
+        path = OUT / f"{name}{'' if motion else '-static'}.svg"
+        data = svg.encode()
+        path.write_bytes(data)
+        records.append({"path": str(path.relative_to(ROOT)), "sha256": hashlib.sha256(data).hexdigest(),
+                        "bytes": len(data), "theme": theme, "mobile": mobile, "motion": "css" if motion else "none"})
+
     for theme in PALETTES:
         for mobile in (False, True):
             suffix = f"{'-mobile' if mobile else ''}-{theme}"
-            for family, motion, svg in [
-                ("masthead", True, masthead(theme, mobile, True)),
-                ("masthead", False, masthead(theme, mobile, False)),
-                ("maintenance", False, maintenance(theme, mobile)),
-            ]:
-                path = OUT / f"{family}{suffix}{'' if motion else '-static'}.svg"
-                data = svg.encode()
-                path.write_bytes(data)
-                records.append({"path": str(path.relative_to(ROOT)), "sha256": hashlib.sha256(data).hexdigest(),
-                                "bytes": len(data), "theme": theme, "mobile": mobile, "motion": "css" if motion else "none"})
+            for family, build in (("masthead", masthead), ("maintenance", maintenance)):
+                for motion in (True, False):
+                    write(family + suffix, build(theme, mobile, motion), motion, theme, mobile)
+    for motion in (True, False):
+        write("print-shop", print_shop(motion), motion)
+        write("paw-seal", paw_seal(motion), motion)
     manifest = {"families": list(FAMILIES), "generator": "design/readme-refresh/build_profile_assets.py",
                 "font": "type/provenance.json", "assets": records}
     (HERE / "profile-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")

@@ -18,6 +18,12 @@ ROOT = HERE.parent.parent
 README = ROOT / "README.md"
 EVIDENCE = HERE / "evidence" / "asset-validation.json"
 SVG_NS = "{http://www.w3.org/2000/svg}"
+MOTION = {
+    "masthead": (("head", "nod"), ("turn", "glance"), ("lids", "blink"), ("foreleg", "type")),
+    "maintenance": (("lantern", "sway"), ("glow", "kindle"), ("return", "carry")),
+    "print-shop": (("crossing", "cross"), ("hull", "rock"), ("ripples", "ripple"), ("light", "flicker")),
+    "paw-seal": (("mist", "breeze"),),
+}
 
 
 def node_value(node: ast.AST):
@@ -115,10 +121,13 @@ def main() -> None:
         if path.parent.name == "profile-studio" and not path.name.endswith("-static.svg"):
             if "@media (prefers-reduced-motion: no-preference)" not in source or "animation:" not in source:
                 failures.append(f"missing motion preference or animation: {rel}")
-            for part, action in (("head", "nod"), ("lids", "blink"), ("foreleg", "type")):
+            family = next((key for key in MOTION if path.stem.startswith(key)), None)
+            if not family:
+                failures.append(f"unrecognized animated asset: {rel}")
+            for part, action in MOTION.get(family, ()):
                 rule = rf"\.{part}\s*\{{[^}}]*animation:\s*{action}\b"
                 if f'class="{part}"' not in source or not re.search(rule, source) or f"@keyframes {action}" not in source:
-                    failures.append(f"missing Bernedoodle {action} animation: {rel}")
+                    failures.append(f"missing {action} animation: {rel}")
 
         if "-static.svg" in path.name:
             active_css = re.findall(r"animation\s*:\s*([^;}]+)", source)
@@ -151,10 +160,16 @@ def main() -> None:
 
     expected_profile = {
         ROOT / "assets" / "profile-studio" / f"{family}{mobile}-{theme}{suffix}.svg"
-        for family, suffix in (("masthead", ""), ("masthead", "-static"), ("maintenance", "-static"))
+        for family in ("masthead", "maintenance")
+        for suffix in ("", "-static")
         for mobile in ("", "-mobile")
         for theme in ("dark", "light")
     }
+    for suffix in ("", "-static"):
+        for name in ("print-shop", "paw-seal"):
+            expected_profile.add(ROOT / "assets" / "profile-studio" / f"{name}{suffix}.svg")
+        for name in ("orifold", "folioorb", "codemble"):
+            expected_profile.add(ROOT / "assets" / "profile-refresh" / "icons" / f"{name}{suffix}.svg")
     for path in sorted(expected_profile):
         if not path.exists():
             failures.append(f"missing profile variant: {path.relative_to(ROOT)}")
@@ -246,7 +261,7 @@ def main() -> None:
         "checks": [
             "XML, unique IDs, and fragment references",
             "README asset existence, motion preferences and static fallbacks",
-            "Bernedoodle nod, blink and typing animations",
+            "Bernedoodle turn, nod, blink and typing, lantern relay, print shop and paw seal animations",
             "accessible SVG title and description",
             "no scripts, foreignObject, remote dependencies, or unresolved paint/font CSS variables",
             "no active animation in static siblings",

@@ -13,8 +13,10 @@ and links to the complete collection. This repo publishes the profile README;
 - Edit active illustrations and palette tokens in
   `design/readme-refresh/build_profile_assets.py`; regenerate their SVGs and
   `tokens.css`. Existing generators maintain archived artwork and pinned icons.
-  The masthead uses `lakeside.jpg` and `lakeside-backdrop.jpg` in that directory.
+  The masthead uses `lakeside.jpg`, `lakeside-backdrop.jpg` and the three
+  head poses in `bernedoodle-turn.webp`. Keep the paw still during the turn.
   If the composition changes, realign the backdrop, head, eyes, paw and petals.
+  The boat and lanterns in the learning puzzle align with `print-shop.jpg`.
   Leave the generated SVGs and the glyph table to their generators.
 - Keep light/dark and mobile/desktop variants together. Enable animation only
   for `prefers-reduced-motion: no-preference` in the README and the SVG. Keep
@@ -70,5 +72,6 @@ The builder uses GitHub's Markdown API; its optional offline fallback requires
 Check section navigation, collection expansion, project links, and image loading.
 Review narrow and wide layouts, light and dark themes, and reduced motion.
 The gallery controls select artwork files. Safari's own motion preference
-still applies inside animated SVGs. Check both the moving boat and the still
-fallback on the published GitHub profile.
+still applies inside the profile illustrations. On the published GitHub
+profile, watch the dog return to typing, then check the project icons,
+lanterns, print shop, paw seal and their still fallbacks.

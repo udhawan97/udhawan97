@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="76" viewBox="0 0 1000 76" role="img" aria-labelledby="title desc">
+<title id="title">Paw seal</title>
+<desc id="desc">A vermilion paw print between golden clouds.</desc>
+<defs></defs>
+<defs><g id="cloud" fill="#C18A42">
+<path d="M0 37H447V39H0Z"/>
+<g class="mist"><path d="M239 32h46a4 4 0 0 0 0-8h-5a3 3 0 0 1 0-6h68a3 3 0 0 1 0 6h-18a4 4 0 0 0 0 8h67a3 3 0 0 1 0 6H239a3 3 0 0 1 0-6Z"/>
+<rect x="331" y="47" width="87" height="6" rx="3"/><rect x="175" y="32" width="44" height="6" rx="3"/></g></g></defs>
+<use href="#cloud"/><use href="#cloud" transform="translate(1000 76) rotate(180)"/>
+<g transform="translate(500 38) rotate(-10)" fill="#FFF0CD">
+<circle r="36" fill="#BD3926"/><circle r="32" fill="none" stroke="#FFF0CD" stroke-width="1.6"/>
+<path d="M0-3C-7-3-20 11-14 16S-3 16 0 16S9 21 14 16S7-3 0-3Z"/>
+<ellipse cx="-7" cy="-14" rx="5" ry="7"/><ellipse cx="7" cy="-14" rx="5" ry="7"/>
+<ellipse cx="-18" cy="-4" rx="4" ry="6" transform="rotate(-24 -18 -4)"/>
+<ellipse cx="18" cy="-4" rx="4" ry="6" transform="rotate(24 18 -4)"/></g>
+</svg>

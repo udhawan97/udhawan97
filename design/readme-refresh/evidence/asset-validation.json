@@ -1,9 +1,9 @@
 {
   "status": "pass",
-  "svg_count": 95,
-  "inspected_svg_count": 92,
-  "readme_svg_count": 15,
-  "generated_svg_count": 92,
+  "svg_count": 103,
+  "inspected_svg_count": 100,
+  "readme_svg_count": 26,
+  "generated_svg_count": 100,
   "missing_references": [],
   "render_failures": [],
   "deterministic_generators": true,
@@ -71,7 +71,7 @@
   "checks": [
     "XML, unique IDs, and fragment references",
     "README asset existence, motion preferences and static fallbacks",
-    "Bernedoodle nod, blink and typing animations",
+    "Bernedoodle turn, nod, blink and typing, lantern relay, print shop and paw seal animations",
     "accessible SVG title and description",
     "no scripts, foreignObject, remote dependencies, or unresolved paint/font CSS variables",
     "no active animation in static siblings",

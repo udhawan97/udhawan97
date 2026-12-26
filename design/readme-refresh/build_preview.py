@@ -60,6 +60,8 @@ css = """/* Local GitHub README preview; the host owns page typography and chrom
 gallery_families = [
     ("/assets/profile-studio/masthead", "profile masthead"),
     ("/assets/profile-studio/maintenance", "maintenance loop"),
+    ("/assets/profile-studio/print-shop", "lakeside print shop"),
+    ("/assets/profile-studio/paw-seal", "paw seal"),
 ]
 gallery = "".join(
     f'<figure><img class="gallery-asset" data-base="{path}" data-label="{label}" alt="{label}"><figcaption>{label}</figcaption></figure>'
@@ -74,9 +76,10 @@ script = """
 const root=document.documentElement,main=document.querySelector('main'),article=document.querySelector('article'),gallery=document.querySelector('.gallery'),diagnostics=document.querySelector('.diagnostics');
 let theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light',motion=!matchMedia('(prefers-reduced-motion:reduce)').matches,showGallery=false,width=914;
 function gallerySource(base){
-  const suffix=motion&&!base.endsWith('/maintenance')?'':'-static';
-  if(base.includes('/icons/'))return base+suffix+'.svg';
-  return base+(width<=700?'-mobile':'')+'-'+theme+suffix+'.svg';
+  const suffix=motion?'':'-static';
+  if(base.includes('/icons/')||base.endsWith('/print-shop')||base.endsWith('/paw-seal'))return base+suffix+'.svg';
+  const breakpoint=base.endsWith('/maintenance')?1000:700;
+  return base+(width<=breakpoint?'-mobile':'')+'-'+theme+suffix+'.svg';
 }
 function updateDiagnostics(){const rows=[...article.querySelectorAll('picture img')].map((img,index)=>`${String(index+1).padStart(2,'0')} · ${img.clientWidth}px · ${img.currentSrc.split('/').pop()||'not loaded'}`);diagnostics.textContent=`Native picture selection · viewport ${innerWidth}px · review column ${main.clientWidth}px · system theme ${matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'} · system motion ${matchMedia('(prefers-reduced-motion:reduce)').matches?'reduced':'regular'}\\n`+rows.join('\\n')}
 function apply(){root.dataset.theme=theme;root.style.setProperty('--review-width',`${width}px`);if(showGallery)document.querySelectorAll('.gallery-asset,.gallery-icon').forEach(img=>img.src=gallerySource(img.dataset.base));article.hidden=showGallery;gallery.classList.toggle('visible',showGallery);diagnostics.hidden=showGallery;document.querySelector('.mode-note').textContent=showGallery?'Forced gallery: theme, motion, and mobile assets follow the controls.':'Native acceptance: picture sources remain intact and follow the browser’s real media preferences.';document.querySelector('#view').textContent=showGallery?'Native README':'Asset gallery';document.querySelector('#theme').textContent=`Gallery: ${theme}`;document.querySelector('#motion').textContent=`Gallery motion: ${motion?'on':'still'}`;requestAnimationFrame(updateDiagnostics)}
@@ -85,7 +88,7 @@ document.querySelector('#theme').onclick=()=>{theme=theme==='dark'?'light':'dark
 
 width_options = "".join(
     f'<option value="{width}"{(" selected" if width == 914 else "")}>{label}</option>'
-    for width, label in ((914, "README column"), (768, "768 px"), (414, "414 px"), (390, "390 px"), (375, "375 px"), (320, "320 px"))
+    for width, label in ((1440, "Desktop"), (914, "README column"), (768, "768 px"), (414, "414 px"), (390, "390 px"), (375, "375 px"), (320, "320 px"))
 )
 html = f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Umang Dhawan · README design review</title><link rel="stylesheet" href="/tokens.css"><style>{css}</style><body>
 <div class="toolbar"><strong>README / DESIGN REVIEW</strong><button id="theme">Gallery: dark</button><button id="motion">Gallery motion: on</button><label>Review column <select id="width">{width_options}</select></label><button id="view">Asset gallery</button></div>

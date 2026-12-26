@@ -1,15 +1,17 @@
 {
   "families": [
     "masthead",
-    "maintenance"
+    "maintenance",
+    "print-shop",
+    "paw-seal"
   ],
   "generator": "design/readme-refresh/build_profile_assets.py",
   "font": "type/provenance.json",
   "assets": [
     {
       "path": "assets/profile-studio/masthead-light.svg",
-      "sha256": "c825356beb62508c7b63c38a62a54ee04749d907fdb19633e57f89cb03da6aa6",
-      "bytes": 369067,
+      "sha256": "f6860db8599f51b20e88026feadf0f162d7d270c255c5ae547bfc44e10421b5d",
+      "bytes": 578650,
       "theme": "light",
       "mobile": false,
       "motion": "css"
@@ -23,6 +25,14 @@
       "motion": "none"
     },
     {
+      "path": "assets/profile-studio/maintenance-light.svg",
+      "sha256": "52271d4d8b75213a45e9f128e51c3d14288bcaa5d3752e14b5d7b05fef037850",
+      "bytes": 26073,
+      "theme": "light",
+      "mobile": false,
+      "motion": "css"
+    },
+    {
       "path": "assets/profile-studio/maintenance-light-static.svg",
       "sha256": "e0ae8de3e814529f5cd8e427b5f6a46d10c4a02acd12ed48737c1522fae1b0b5",
       "bytes": 24429,
@@ -32,8 +42,8 @@
     },
     {
       "path": "assets/profile-studio/masthead-mobile-light.svg",
-      "sha256": "5aa517d88e83e7b8ef13605cfaeb6935262eef0b49a1ffb386f227852328a81b",
-      "bytes": 365179,
+      "sha256": "6e9d50f34916665ddc2e33b1ae6a2de3f293047c0406d15eaa6e779409fd3615",
+      "bytes": 574762,
       "theme": "light",
       "mobile": true,
       "motion": "css"
@@ -47,6 +57,14 @@
       "motion": "none"
     },
     {
+      "path": "assets/profile-studio/maintenance-mobile-light.svg",
+      "sha256": "6000a6f202d3d28da7b793ce527142714bf706649a51ca653c9bed62f877d9b8",
+      "bytes": 26625,
+      "theme": "light",
+      "mobile": true,
+      "motion": "css"
+    },
+    {
       "path": "assets/profile-studio/maintenance-mobile-light-static.svg",
       "sha256": "b9f6984eed828ae8ade55399b1ba7fb870c909e2eb0b03d6ba892adf4d3939ae",
       "bytes": 24999,
@@ -56,8 +74,8 @@
     },
     {
       "path": "assets/profile-studio/masthead-dark.svg",
-      "sha256": "0502fa9cd4d8b313634aae682f51a2fe24e5ea1866bec47e4c46e2cdb8760c14",
-      "bytes": 369067,
+      "sha256": "3018e5dda2eb62c11b7fb6d55d8280845d2c625a093886aed7e466542acca03e",
+      "bytes": 578650,
       "theme": "dark",
       "mobile": false,
       "motion": "css"
@@ -71,6 +89,14 @@
       "motion": "none"
     },
     {
+      "path": "assets/profile-studio/maintenance-dark.svg",
+      "sha256": "50a9c0852e9c03465685d115367f9f19b1b456fe15644639cc77a477a80bed05",
+      "bytes": 26073,
+      "theme": "dark",
+      "mobile": false,
+      "motion": "css"
+    },
+    {
       "path": "assets/profile-studio/maintenance-dark-static.svg",
       "sha256": "8cd402d66de6457c09922c2c5f00fd9e48894bd5d0902222e120f1e6431c1f4c",
       "bytes": 24429,
@@ -80,8 +106,8 @@
     },
     {
       "path": "assets/profile-studio/masthead-mobile-dark.svg",
-      "sha256": "ba0fe06cd8babf349bd01bc768d8fb767c9691b840db58097ada4a93690d8cc9",
-      "bytes": 365179,
+      "sha256": "ac0bd4646c8581d38f3092d2c56a7f71c0ed3d6199cfb2c21a1111b98c91e35d",
+      "bytes": 574762,
       "theme": "dark",
       "mobile": true,
       "motion": "css"
@@ -95,11 +121,51 @@
       "motion": "none"
     },
     {
+      "path": "assets/profile-studio/maintenance-mobile-dark.svg",
+      "sha256": "0eb0dba8145a3e055446d7658f90dd8f935081065a79b7bded9ab806d8628fca",
+      "bytes": 26625,
+      "theme": "dark",
+      "mobile": true,
+      "motion": "css"
+    },
+    {
       "path": "assets/profile-studio/maintenance-mobile-dark-static.svg",
       "sha256": "56eedcf6738312b7132c00103cf30a2025adbf52bbeda756f3b115cd3e19096f",
       "bytes": 24999,
       "theme": "dark",
       "mobile": true,
+      "motion": "none"
+    },
+    {
+      "path": "assets/profile-studio/print-shop.svg",
+      "sha256": "5b3467cc59f209dbc963909e7c60ce7240c8cdc01d5bef0870e1f2d3f06063c3",
+      "bytes": 324700,
+      "theme": null,
+      "mobile": null,
+      "motion": "css"
+    },
+    {
+      "path": "assets/profile-studio/paw-seal.svg",
+      "sha256": "f38408bca3611a6b8b81eeba4d6e682de9d74ffbf94c3160136e3edbb8c07d48",
+      "bytes": 1298,
+      "theme": null,
+      "mobile": null,
+      "motion": "css"
+    },
+    {
+      "path": "assets/profile-studio/print-shop-static.svg",
+      "sha256": "16e464465847b9458f5454ecfc8cf609dadfde6df6c85419ec7c4ebab6c0a06d",
+      "bytes": 323668,
+      "theme": null,
+      "mobile": null,
+      "motion": "none"
+    },
+    {
+      "path": "assets/profile-studio/paw-seal-static.svg",
+      "sha256": "de774ac3fe00fd48f3b90ae15849650359b50b2ec53b5a1cc8c8e548eae55ca6",
+      "bytes": 1110,
+      "theme": null,
+      "mobile": null,
       "motion": "none"
     }
   ]

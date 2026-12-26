@@ -6,7 +6,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="./assets/profile-studio/masthead-mobile-dark-static.svg">
   <source media="(max-width: 700px)" srcset="./assets/profile-studio/masthead-mobile-light-static.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-studio/masthead-dark-static.svg">
-  <img src="./assets/profile-studio/masthead-light-static.svg" width="100%" alt="Umang Dhawan · Chicago. Fewer bugs. More walks. A Bernedoodle types on a laptop by Lake Michigan in an Edo-inspired woodblock print.">
+  <img src="./assets/profile-studio/masthead-light-static.svg" width="100%" alt="Umang Dhawan · Chicago. Fewer bugs. More walks. In an Edo-inspired print by Lake Michigan, a Bernedoodle pauses typing to look up at you and tilt his head.">
 </picture>
 
 I'm **Umang Dhawan**, a **Senior Consultant at EY Studio+** in Chicago. I lead quality engineering for **four cloud products** and help healthcare teams evaluate AI for contact centers.
@@ -21,19 +21,19 @@ I tightened release checks and standardized rollbacks, cutting deployment incide
 
 After hours, I build open-source tools. My code reviewer has four paws and strong opinions about `fetch`.
 
-### <a href="https://github.com/udhawan97/Orifold"><img src="./assets/profile-refresh/icons/orifold-static.svg" width="44" height="44" alt="Orifold source"></a> &nbsp; Orifold
+### <a href="https://github.com/udhawan97/Orifold"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="./assets/profile-refresh/icons/orifold.svg"><img src="./assets/profile-refresh/icons/orifold-static.svg" width="44" height="44" alt="Orifold source"></picture></a> &nbsp; Orifold
 
 **Many files. One clear PDF.** Combine documents, annotate a draft and search a scanned page without sending your paperwork off your Mac. Open-source beta.
 
 `Swift` `PDFKit` `macOS` &nbsp; [Explore](https://udhawan97.github.io/Orifold/) · [Source](https://github.com/udhawan97/Orifold)
 
-### <a href="https://github.com/udhawan97/FolioOrb"><img src="./assets/profile-refresh/icons/folioorb-static.svg" width="44" height="44" alt="FolioOrb source"></a> &nbsp; FolioOrb
+### <a href="https://github.com/udhawan97/FolioOrb"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="./assets/profile-refresh/icons/folioorb.svg"><img src="./assets/profile-refresh/icons/folioorb-static.svg" width="44" height="44" alt="FolioOrb source"></picture></a> &nbsp; FolioOrb
 
 **A missing price isn't zero.** FolioOrb shows which holdings a valuation includes and which it leaves out. A saved review preserves what you knew when you made the decision.
 
 `Python` `FastAPI` `SQLite` &nbsp; [Explore](https://udhawan97.github.io/FolioOrb/) · [Source](https://github.com/udhawan97/FolioOrb)
 
-### <a href="https://github.com/udhawan97/Codemble"><img src="./assets/profile-refresh/icons/codemble-static.svg" width="44" height="44" alt="Codemble source"></a> &nbsp; Codemble
+### <a href="https://github.com/udhawan97/Codemble"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="./assets/profile-refresh/icons/codemble.svg"><img src="./assets/profile-refresh/icons/codemble-static.svg" width="44" height="44" alt="Codemble source"></picture></a> &nbsp; Codemble
 
 **What breaks if I change this file?** Explore a local codebase as a galaxy or diagram, trace dependencies the parser can prove, then test your understanding with short challenges.
 
@@ -59,6 +59,10 @@ Each repository documents its current scope, installation options, and limitatio
 I split recurring AI-assisted work into four jobs. When a bug slips past a check, I want the next run to catch it.
 
 <picture>
+  <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark) and (max-width: 1000px)" srcset="./assets/profile-studio/maintenance-mobile-dark.svg">
+  <source media="(prefers-reduced-motion: no-preference) and (max-width: 1000px)" srcset="./assets/profile-studio/maintenance-mobile-light.svg">
+  <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)" srcset="./assets/profile-studio/maintenance-dark.svg">
+  <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/profile-studio/maintenance-light.svg">
   <source media="(prefers-color-scheme: dark) and (max-width: 1000px)" srcset="./assets/profile-studio/maintenance-mobile-dark-static.svg">
   <source media="(max-width: 1000px)" srcset="./assets/profile-studio/maintenance-mobile-light-static.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-studio/maintenance-dark-static.svg">
@@ -83,6 +87,11 @@ I split recurring AI-assisted work into four jobs. When a bug slips past a check
 ## Visual learning
 
 I write **[Learnings via Graphics](https://github.com/udhawan97/learnings-via-graphics)**, a visual newsletter where you take a guess before I explain how something works.
+
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/profile-studio/print-shop.svg">
+  <img src="./assets/profile-studio/print-shop-static.svg" width="100%" alt="A paper boat floats between Bernedoodle prints and a lakeside print shop at sunset.">
+</picture>
 
 **One order or two?** You order 15 prints of the Bernedoodle above. Checkout times out. The shop remembers each order key for 24 hours. Five minutes later, do you retry the same order with the original key or a fresh one?
 
@@ -113,7 +122,10 @@ Facilitated design workshops with **50+ stakeholders** and helped teams in Germa
 **MS, Information Systems** · Kelley School of Business<br>
 **BS, Informatics** · Indiana University
 
----
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/profile-studio/paw-seal.svg">
+  <img src="./assets/profile-studio/paw-seal-static.svg" width="100%" alt="">
+</picture>
 
 **Follow me here** for open-source tools, visual puzzles and the occasional bug that passed every test. Hiring for quality engineering, cloud reliability or applied AI? I'd love to hear what you're building.
 

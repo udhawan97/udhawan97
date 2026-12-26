@@ -11,16 +11,21 @@ flag. On the other side of the print a Bernedoodle types on a laptop by
 Lake Michigan. His motto is “Fewer bugs. More walks.” The repeating waves
 along the bottom pick up the pattern on his coat.
 
-The built-in image generator produced the [print](lakeside.jpg) and
-[backdrop](lakeside-backdrop.jpg). The [SVG generator](build_profile_assets.py)
-embeds the print in every masthead. In the animated versions, the backdrop
-fills in the lake and keyboard as the dog nods and taps the keys. His eyelids
-move with his head. The still versions use the original open-eyed pose.
+The built-in image generator produced the [print](lakeside.jpg),
+[backdrop](lakeside-backdrop.jpg), [three head poses](bernedoodle-turn.webp)
+and [print shop](print-shop.jpg). The [SVG generator](build_profile_assets.py)
+embeds the artwork directly. The backdrop fills in the lake and keyboard as
+the dog nods and taps the keys. Once per 12-second loop, he stops typing,
+looks at the reader, tilts his head and returns to work. The paw rests from
+39% to 66% of the loop, covering the entire turn from 41.5% to 64.5%.
+The still versions use the original open-eyed pose.
 There are no requests to an image service, tracking scripts or remote fonts.
 
 The maintenance diagram uses four numbered paper lanterns to show the
 responsibilities of Daily Elf, Mobster at Work, Auditor and CAPO. The return
-arrow shows how lessons reach the next run. These labels describe roles.
+arrow shows how lessons reach the next run. The lanterns light in sequence
+to illustrate the handoffs. The animation shows roles and carries no live
+job status.
 For the results of actual work, follow the linked pull requests and release.
 
 ## Layout and motion
@@ -33,11 +38,15 @@ the page typography and spacing. The project icons come from the pinned
 | Artwork | Desktop | Mobile | Motion |
 | --- | --- | --- | --- |
 | Masthead | 1000 × 480 | 400 × 250 at 700px or below | Blinks, nods, typing, boat, wake and petals |
-| Maintenance | 1000 × 388 | 400 × 526 at 1000px or below | Still |
+| Project marks | 44 × 44 | Same | Folding paper, an orbit and stars |
+| Maintenance | 1000 × 388 | 400 × 526 at 1000px or below | Lanterns sway and light up in turn, then a highlight follows the return arrow |
+| Print shop | 1296 × 432 | Scales to fit | A paper boat rocks on the lake and the shop lights glow |
+| Paw seal | 1000 × 76 | Scales to fit | Gold clouds drift around a stationary seal |
 
-Each layout has light and dark versions. The README only selects the animated
-masthead for `prefers-reduced-motion: no-preference`. The embedded CSS checks
-the same preference. A reader who prefers reduced motion or whose client
+The masthead and maintenance diagram have light and dark versions. The
+other illustrations work on both backgrounds. The README only selects
+animated assets for `prefers-reduced-motion: no-preference`. The new SVGs also
+check that preference in CSS. A reader who prefers reduced motion or whose client
 doesn't support the media query gets a still. Each `-static.svg` can stand
 alone without animation. All professional details and role descriptions
 also appear as selectable text.
@@ -72,7 +81,7 @@ full interactive guides run locally.
 ## Updating the artwork
 
 Run these commands from the repository root. The SVG generator needs only
-the Python standard library and the checked-in print and glyphs.
+the Python standard library and the checked-in artwork and glyphs.
 
 ```sh
 python3 design/readme-refresh/build_profile_assets.py
@@ -81,7 +90,7 @@ python3 design/readme-refresh/build_preview.py
 ```
 
 The [manifest](profile-manifest.json) records sizes and hashes for all
-twelve active variants. See the [maintenance guide](../../CONTRIBUTING.md)
+twenty profile illustrations and variants. See the [maintenance guide](../../CONTRIBUTING.md)
 for preview requirements and browser checks.
 
 ---
