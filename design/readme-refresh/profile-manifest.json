@@ -10,8 +10,8 @@
   "assets": [
     {
       "path": "assets/profile-studio/masthead-light.svg",
-      "sha256": "f6860db8599f51b20e88026feadf0f162d7d270c255c5ae547bfc44e10421b5d",
-      "bytes": 578650,
+      "sha256": "32bde119bca9fc88a5248aeb7a30f710e6d60d9fa45dbeb56e0da4de240960bd",
+      "bytes": 580744,
       "theme": "light",
       "mobile": false,
       "motion": "css"
@@ -42,8 +42,8 @@
     },
     {
       "path": "assets/profile-studio/masthead-mobile-light.svg",
-      "sha256": "6e9d50f34916665ddc2e33b1ae6a2de3f293047c0406d15eaa6e779409fd3615",
-      "bytes": 574762,
+      "sha256": "c764dd71635a36c613efea30b3c8479266eeeb40d25923e7da2b5dba2e83a6b3",
+      "bytes": 576856,
       "theme": "light",
       "mobile": true,
       "motion": "css"
@@ -74,8 +74,8 @@
     },
     {
       "path": "assets/profile-studio/masthead-dark.svg",
-      "sha256": "3018e5dda2eb62c11b7fb6d55d8280845d2c625a093886aed7e466542acca03e",
-      "bytes": 578650,
+      "sha256": "1d40099e78007c5576a684ac2d25d4b13d9a0b828422acff6e31cd9b6446afad",
+      "bytes": 580744,
       "theme": "dark",
       "mobile": false,
       "motion": "css"
@@ -106,8 +106,8 @@
     },
     {
       "path": "assets/profile-studio/masthead-mobile-dark.svg",
-      "sha256": "ac0bd4646c8581d38f3092d2c56a7f71c0ed3d6199cfb2c21a1111b98c91e35d",
-      "bytes": 574762,
+      "sha256": "ae4a389c26fa7fd8f9d4193a9187b0ecbc4ed3784b73eb7344a5006732d6fa3f",
+      "bytes": 576856,
       "theme": "dark",
       "mobile": true,
       "motion": "css"

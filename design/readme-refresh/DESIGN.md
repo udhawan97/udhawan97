@@ -16,7 +16,8 @@ The built-in image generator produced the [print](lakeside.jpg),
 and [print shop](print-shop.jpg). The [SVG generator](build_profile_assets.py)
 embeds the artwork directly. The backdrop fills in the lake and keyboard as
 the dog nods and taps the keys. Once per 12-second loop, he stops typing,
-looks at the reader, tilts his head and returns to work. The paw rests from
+looks at the reader and tilts his head. His ears swing 70 milliseconds
+apart and he blinks once before returning to work. The paw rests from
 39% to 66% of the loop, covering the entire turn from 41.5% to 64.5%.
 The still versions use the original open-eyed pose.
 There are no requests to an image service, tracking scripts or remote fonts.
@@ -37,7 +38,7 @@ the page typography and spacing. The project icons come from the pinned
 
 | Artwork | Desktop | Mobile | Motion |
 | --- | --- | --- | --- |
-| Masthead | 1000 × 480 | 400 × 250 at 700px or below | Blinks, nods, typing, boat, wake and petals |
+| Masthead | 1000 × 480 | 400 × 250 at 700px or below | Blinks, nods, ear flops, typing, boat, wake and petals |
 | Project marks | 44 × 44 | Same | Folding paper, an orbit and stars |
 | Maintenance | 1000 × 388 | 400 × 526 at 1000px or below | Lanterns sway and light up in turn, then a highlight follows the return arrow |
 | Print shop | 1296 × 432 | Scales to fit | A paper boat rocks on the lake and the shop lights glow |

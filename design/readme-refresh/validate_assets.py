@@ -19,7 +19,10 @@ README = ROOT / "README.md"
 EVIDENCE = HERE / "evidence" / "asset-validation.json"
 SVG_NS = "{http://www.w3.org/2000/svg}"
 MOTION = {
-    "masthead": (("head", "nod"), ("turn", "glance"), ("lids", "blink"), ("foreleg", "type")),
+    "masthead": (
+        ("head", "nod"), ("turn", "glance"), ("lids", "blink"), ("foreleg", "type"),
+        ("left-ear", "flop"), ("right-ear", "flop"), ("viewer-lids", "viewer-blink"),
+    ),
     "maintenance": (("lantern", "sway"), ("glow", "kindle"), ("return", "carry")),
     "print-shop": (("crossing", "cross"), ("hull", "rock"), ("ripples", "ripple"), ("light", "flicker")),
     "paw-seal": (("mist", "breeze"),),
@@ -261,7 +264,7 @@ def main() -> None:
         "checks": [
             "XML, unique IDs, and fragment references",
             "README asset existence, motion preferences and static fallbacks",
-            "Bernedoodle turn, nod, blink and typing, lantern relay, print shop and paw seal animations",
+            "Bernedoodle turn, nod, ear movement, both blinks and typing, lantern relay, print shop and paw seal animations",
             "accessible SVG title and description",
             "no scripts, foreignObject, remote dependencies, or unresolved paint/font CSS variables",
             "no active animation in static siblings",

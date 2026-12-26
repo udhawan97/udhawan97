@@ -126,6 +126,9 @@ MOTION = """<style>
   .head { transform-origin: 502px 578px; animation: nod 12s ease-in-out infinite }
   .turn { animation: glance 12s step-end infinite }
   .lids { animation: blink 12s ease-in-out infinite }
+  .viewer-lids { animation: viewer-blink 12s ease-in-out infinite }
+  .left-ear { transform-origin: 65px 130px; animation: flop 12s ease-in-out infinite }
+  .right-ear { transform-origin: 300px 130px; animation: flop 12s ease-in-out .07s infinite }
   .foreleg { transform-origin: 458px 855px; animation: type 12s ease-in-out infinite }
 }
 @keyframes sail {
@@ -153,9 +156,22 @@ MOTION = """<style>
 }
 @keyframes glance {
   0%,64.5% { transform: translateX(0) }
-  41.5%,63.5% { transform: translateX(-364px) }
-  42.5%,62.5% { transform: translateX(-728px) }
-  43.5% { transform: translateX(-1092px) }
+  41.5%,63.5% { transform: translateX(-400px) }
+  42.5%,62.5% { transform: translateX(-800px) }
+  43.5% { transform: translateX(-1200px) }
+}
+@keyframes flop {
+  0%,49%,61.9%,100% { transform: rotate(0) }
+  51.5% { transform: rotate(5deg) }
+  53.8% { transform: rotate(-5.5deg) }
+  55.5% { transform: rotate(.5deg) }
+  57%,59% { transform: rotate(-1.5deg) }
+  60.5% { transform: rotate(-4deg) }
+  61.5% { transform: rotate(1deg) }
+}
+@keyframes viewer-blink {
+  0%,55.6%,58.3%,100% { transform: translateY(-36px) }
+  56.4%,57.3% { transform: translateY(0) }
 }
 @keyframes blink {
   0%,9%,11.5%,27%,29.5%,40%,66%,82%,84.5%,100% { transform: translateY(-32px) }
@@ -205,7 +221,7 @@ Q400 605 406 595Q399 602 388 599Q393 604 398 603C395 616 368 616 361 604
 Q352 608 345 589Q329 586 335 568Q329 569 338 556Q317 556 333 530Q328 513 343 504
 Q321 509 328 490Q328 500 337 500Q321 481 346 466Q335 451 352 439Q344 443 343 437Q347 440 353 437Z"/>
 <clipPath id="head"><use href="#curls"/></clipPath>
-<clipPath id="pose"><rect x="320" y="294" width="364" height="364"/></clipPath>
+<clipPath id="pose"><rect x="302" y="294" width="400" height="370"/></clipPath>
 <clipPath id="outline"><path d="M300 300H690V610H544V570H425V630H300Z"/></clipPath>
 <clipPath id="eyes"><path d="M393 477Q403 466 418 484Q404 506 393 477Z
 M461 467Q470 449 501 457Q495 479 464 478Z"/></clipPath>
@@ -220,7 +236,7 @@ Q372 841 366 846Q352 856 341 852Q323 855 318 850Q305 852 301 845Q281 846 285 821
     for px, py, delay, size in [(415, 104, 0, .85), (570, 128, -3, .67),
                                 (475, 205, -5, 1), (627, 192, -7, .78)]:
         a.parts.append(f'<g transform="translate({px} {py})"><g class="petal" style="animation-delay:{delay}s"><use href="#blossom" transform="scale({size})"/></g></g>')
-    # The working head and three turn drawings share a single 364-unit frame.
+    # Leave 18 units on either side of each drawing for the ears to swing.
     a.parts.append('''<g class="head"><g clip-path="url(#pose)"><g class="turn">
 <use href="#print" clip-path="url(#head)"/>
 <use href="#curls" clip-path="url(#outline)" fill="none" stroke="#231E20" stroke-width="1.6" stroke-linejoin="round"/>
@@ -229,8 +245,29 @@ Q372 841 366 846Q352 856 341 852Q323 855 318 850Q305 852 301 845Q281 846 285 821
 <path d="M393 479Q402 492 417 484M463 469Q480 475 501 459" fill="none" stroke="#120F13" stroke-width="5"/>
 <path d="M393 476Q402 489 417 481M463 466Q480 472 501 456" fill="none" stroke="#775445" stroke-width="2"/>
 </g></g>''')
-    a.parts.append(f'<image x="684" y="298" width="1092" height="364" href="data:image/webp;base64,{TURN}"/>')
-    a.parts.append('''</g></g></g>
+    a.parts.append(f'<defs><image id="poses" width="1092" height="364" href="data:image/webp;base64,{TURN}"/>')
+    # Overlap the ears under the cheeks. The closed eyelid comes from the first drawing.
+    a.parts.append('''<clipPath id="frame"><rect width="364" height="364"/></clipPath>
+<use id="viewer" href="#poses" x="-728"/>
+<clipPath id="left"><path d="M0 130H40L74 102L92 154L98 265Q104 282 100 291L94 326H0Z"/></clipPath>
+<clipPath id="right"><path d="M364 129H327L295 92L266 149L261 253Q259 270 270 294L276 329H364Z"/></clipPath>
+<clipPath id="face"><path d="M0 0H364V133Q325 143 299 118C285 144 317 154 304 183
+Q286 205 302 225C315 253 283 264 270 294L259 335V364H104L100 291
+C92 273 52 250 64 225Q75 210 61 191C44 168 81 143 65 112Q56 136 37 131H0Z"/></clipPath>
+<clipPath id="lid"><rect x="145" y="158" width="47" height="33"/></clipPath>
+<use id="closed" href="#poses" clip-path="url(#lid)"/>
+<clipPath id="viewer-eyes"><path d="M107 169Q126 137 147 175Q124 198 107 169Z
+M201 174Q207 129 244 156Q239 185 201 174Z"/></clipPath></defs>
+<g transform="translate(720 298)" clip-path="url(#frame)"><use href="#poses"/></g>
+<g transform="translate(1120 298)" clip-path="url(#frame)"><use href="#poses" x="-364"/></g>
+<g transform="translate(1520 298)">
+<g class="left-ear"><use href="#viewer" clip-path="url(#left)"/></g>
+<g class="right-ear"><use href="#viewer" clip-path="url(#right)"/></g>
+<use href="#viewer" clip-path="url(#face)"/>
+<g clip-path="url(#viewer-eyes)"><g class="viewer-lids">
+<use href="#closed" transform="translate(297 -5) scale(-1 1)"/>
+<use href="#closed" x="54" y="-14"/>
+</g></g></g></g></g></g>
 <ellipse cx="333" cy="844" rx="65" ry="15" fill="url(#shadow)"/>
 <g class="foreleg"><use href="#print" clip-path="url(#sleeve)"/></g>''')
 
@@ -250,7 +287,7 @@ def masthead(theme, mobile, animated):
     w, h, left = (400, 250, 200) if mobile else (1000, 480, 616)
     a = Art(w, h, theme, "Umang Dhawan — Chicago", "Fewer bugs. More walks. A paper boat rides the waves beside a Bernedoodle typing on the Chicago lakefront.")
     if animated:
-        a.description += " He looks up at you, tilts his head and goes back to typing."
+        a.description += " He looks up at you and tilts his head. His ears flop as he blinks, then he goes back to typing."
     a.rect(0, 0, w, h, "bg")
     if mobile:
         a.display("CHICAGO", 14, 31, 18, "muted", 1.3)
