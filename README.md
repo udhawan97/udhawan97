@@ -6,7 +6,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="./assets/profile-studio/masthead-mobile-dark-static.svg">
   <source media="(max-width: 700px)" srcset="./assets/profile-studio/masthead-mobile-light-static.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-studio/masthead-dark-static.svg">
-  <img src="./assets/profile-studio/masthead-light-static.svg" width="100%" alt="Umang Dhawan · Chicago. Fewer bugs. More walks. In an Edo-inspired print by Lake Michigan, a Bernedoodle pauses typing to look up at you and tilt his head. A sheathed katana rests beside his laptop.">
+  <img src="./assets/profile-studio/masthead-light-static.svg" width="100%" alt="Umang Dhawan · Chicago. Fewer bugs. More walks. In an Edo-inspired print by Lake Michigan, a Bernedoodle pauses typing to tilt his head at you. He draws his katana, slices a falling cherry blossom petal, then goes back to typing.">
 </picture>
 
 I'm **Umang Dhawan**, a **Senior Consultant at EY Studio+** in Chicago. I lead quality engineering for **four cloud products** and help healthcare teams evaluate AI for contact centers.

@@ -6,6 +6,7 @@ import base64
 import hashlib
 import html
 import json
+import math
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -117,6 +118,45 @@ class Art:
 '''
 
 
+def sword_motion():
+    # One grip point drives the paw, elbow and guard. The first and last few
+    # degrees follow the sheath's curve. A free paw leaves the sword on the desk.
+    poses = [
+        ("34.5%,53%", 352, 813, None),
+        ("35.3%,52.2%", 372, 802, None),
+        ("0%,37%,37.5%,51%,51.5%,100%", 385, 896, 0),
+        ("38%,50.5%", 413, 885, -3),
+        ("38.5%,50%", 484, 850, -11),
+        ("39%,49.5%", 565, 793, -21),
+        ("39.5%,49%", 622, 738, -29),
+        ("40%,48.5%", 641, 715, -32),
+        ("40.6%", 617, 689, -15),
+        ("41.8%", 481, 720, 46),
+        ("42.9%", 357, 685, 69),
+        ("43.65%", 350, 669, 72),
+        ("44.25%", 360, 660, 45),
+        ("44.95%", 390, 674, 17),
+        ("45.5%", 408, 685, 13),
+        ("46.4%", 414, 680, 16),
+        ("47.55%", 555, 697, -10),
+        ("48.1%", 634, 701, -28),
+    ]
+    draw, grip, bend = [], [], []
+    for at, x, y, angle in poses:
+        position = f"translate({x}px,{y}px)"
+        if angle is not None:
+            draw.append(f"{at} {{ transform: {position} rotate({angle}deg) }}")
+        wrist = (angle or 0) * .52
+        grip.append(f"{at} {{ transform: {position} rotate({wrist:.1f}deg) scale({1 if angle is None else .8}) }}")
+        # Keep the cuff at the wrist and the elbow inside the coat.
+        dx, dy = min(207, 651 - x), (830 if angle is None else 853) - y
+        tilt = math.degrees(math.atan2(dy, dx))
+        length = math.hypot(dx, dy) / 215
+        bend.append(f"{at} {{ transform: {position} rotate({tilt:.1f}deg) scaleX({length:.3f}) }}")
+    return '\n'.join(f'@keyframes {name} {{\n  ' + '\n  '.join(frames) + '\n}'
+                     for name, frames in (("draw", draw), ("grip", grip), ("bend", bend)))
+
+
 MOTION = """<style>
 @media (prefers-reduced-motion: no-preference) {
   .scene { display: inline }
@@ -132,6 +172,57 @@ MOTION = """<style>
   .foreleg { transform-origin: 458px 855px; animation: type 12s ease-in-out infinite }
   .sheen { animation: reflect 12s ease-in-out infinite }
   .glint { animation: glint 12s ease-in-out infinite }
+  .typing { animation: typing 24s step-end infinite }
+  .armed { animation: armed 24s step-end infinite }
+  .sword { animation: draw 24s linear infinite }
+  .paw { animation: grip 24s linear infinite }
+  .sleeve { animation: bend 24s linear infinite }
+  .watch { transform-origin: 502px 578px; animation: follow 24s ease-in-out infinite }
+  .sakura { animation: flutter 24s linear infinite }
+  .upper { animation: lift 24s ease-out infinite }
+  .lower { animation: tumble 24s ease-out infinite }
+  .trail { animation: sweep 24s ease-out infinite }
+  .spark { animation: contact 24s ease-out infinite }
+}
+@keyframes typing { 0%,53% { opacity: 1 } 34.5% { opacity: 0 } }
+@keyframes armed { 0%,53% { opacity: 0 } 34.5% { opacity: 1 } }
+@keyframes follow {
+  0%,34.5%,48%,100% { transform: rotate(0) }
+  41%,43.7% { transform: rotate(9deg) }
+  45.6% { transform: rotate(-3deg) }
+}
+@keyframes flutter {
+  0%,32%,52%,100% { opacity: 0 }
+  32% { transform: translate(423px,132px) rotate(-65deg) scale(.53) }
+  33%,49% { opacity: 1 }
+  35% { transform: translate(291px,206px) rotate(25deg) scale(.72) }
+  38% { transform: translate(206px,281px) rotate(92deg) scale(.86) }
+  40% { transform: translate(220px,353px) rotate(127deg) scale(.95) }
+  42.2% { transform: translate(178px,411px) rotate(88deg) scale(1) }
+  44.25%,100% { transform: translate(152px,478px) rotate(54deg) scale(1) }
+}
+@keyframes lift {
+  0%,44.25% { transform: translate(0,0) rotate(0) }
+  46% { transform: translate(5px,-84px) rotate(85deg) }
+  49% { transform: translate(113px,-29px) rotate(180deg) }
+  52%,100% { transform: translate(190px,42px) rotate(270deg) }
+}
+@keyframes tumble {
+  0%,44.25% { transform: translate(0,0) rotate(0) }
+  46% { transform: translate(-7px,75px) rotate(-75deg) }
+  49% { transform: translate(63px,106px) rotate(-156deg) }
+  52%,100% { transform: translate(150px,155px) rotate(-280deg) }
+}
+@keyframes sweep {
+  0%,43.7% { opacity: 0; stroke-dashoffset: 392 }
+  44.2% { opacity: .85; stroke-dashoffset: 203 }
+  44.95% { opacity: .95; stroke-dashoffset: 0 }
+  45.9%,100% { opacity: 0; stroke-dashoffset: -392 }
+}
+@keyframes contact {
+  0%,44.15% { transform: scale(0); opacity: 0 }
+  44.5% { transform: scale(1); opacity: 1 }
+  45.6%,100% { transform: scale(1.42); opacity: 0 }
 }
 @keyframes reflect {
   0%,34% { transform: translateX(600px) }
@@ -192,7 +283,7 @@ MOTION = """<style>
   1.5%,7.5%,12.5%,24.5%,30.5%,37%,67.5%,73.5%,79.5%,87.5%,93.5% { transform: translateX(-4px) rotate(7deg) }
   4.5%,10%,15.5%,27.5%,33.5%,70.5%,76.5%,90.5% { transform: translateX(4px) rotate(5deg) }
 }
-</style>"""
+""" + sword_motion() + "</style>"
 
 
 def boat_seal(a, x, y, scale):
@@ -247,7 +338,7 @@ Q372 841 366 846Q352 856 341 852Q323 855 318 850Q305 852 301 845Q281 846 285 821
                                 (475, 205, -5, 1), (627, 192, -7, .78)]:
         a.parts.append(f'<g transform="translate({px} {py})"><g class="petal" style="animation-delay:{delay}s"><use href="#blossom" transform="scale({size})"/></g></g>')
     # Leave 18 units on either side of each drawing for the ears to swing.
-    a.parts.append('''<g class="head"><g clip-path="url(#pose)"><g class="turn">
+    a.parts.append('''<g class="watch"><g class="head"><g clip-path="url(#pose)"><g class="turn">
 <use href="#print" clip-path="url(#head)"/>
 <use href="#curls" clip-path="url(#outline)" fill="none" stroke="#231E20" stroke-width="1.6" stroke-linejoin="round"/>
 <g clip-path="url(#eyes)"><g class="lids">
@@ -277,9 +368,33 @@ M201 174Q207 129 244 156Q239 185 201 174Z"/></clipPath></defs>
 <g clip-path="url(#viewer-eyes)"><g class="viewer-lids">
 <use href="#closed" transform="translate(297 -5) scale(-1 1)"/>
 <use href="#closed" x="54" y="-14"/>
-</g></g></g></g></g></g>
-<ellipse cx="333" cy="844" rx="65" ry="15" fill="url(#shadow)"/>
-<g class="foreleg"><use href="#print" clip-path="url(#sleeve)"/></g>''')
+</g></g></g></g></g></g></g>
+<g class="typing"><ellipse cx="333" cy="844" rx="65" ry="15" fill="url(#shadow)"/>
+<g class="foreleg"><use href="#print" clip-path="url(#sleeve)"/></g></g>
+<defs>
+<clipPath id="fur"><path d="M285 820Q284 809 292 807Q290 796 304 792Q310 783 319 782
+Q323 775 333 778Q343 771 352 775Q364 764 377 773Q392 769 400 781Q408 782 407 791
+Q420 797 417 805Q427 819 415 829Q420 842 404 841Q386 836 376 840Q368 849 355 851
+Q344 855 340 850Q326 856 317 849Q307 851 300 844Q282 846 285 820Z"/></clipPath>
+<path id="arm" d="M1-44Q64-76 187-68Q245-55 235 13Q231 75 167 66L6 49Z"/>
+<clipPath id="robe"><use href="#arm"/></clipPath>
+<clipPath id="lapel"><path d="M406 693Q364 754 358 830L462 856Q470 858 468 874L561 898
+Q600 815 544 753L517 713L471 764L450 717Q422 712 406 693Z"/></clipPath></defs>
+<g class="armed" opacity="0">
+<g clip-path="url(#lapel)">
+<use href="#print" transform="translate(1058 -166) scale(-1 1.2)"/>
+<path d="M426 721L450 797L408 856H446L549 700L519 688L471 765L445 717Z" fill="#182942" stroke="#141827" stroke-width="4"/>
+<path d="M473 760L411 853" fill="none" stroke="#111723" stroke-width="4"/>
+</g>
+<path d="M406 693Q364 754 358 830L461 855" fill="none" stroke="#151622" stroke-width="4"/>
+<g class="sleeve">
+<use href="#arm" fill="#162A48"/>
+<g clip-path="url(#robe)"><use href="#print" transform="rotate(-12) translate(-406 -801)"/></g>
+<use href="#arm" fill="none" stroke="#141827" stroke-width="4"/>
+<path d="M0-44Q47-62 72-60Q101-23 71 56L12 49Q-32 24 0-44Z" fill="#182941" stroke="#111A2B" stroke-width="3"/>
+<path d="M53-56Q81-14 55 52" fill="none" stroke="#FFDFAC" stroke-width="8"/>
+<ellipse cx="7" rx="38" ry="40" fill="#131720" stroke="#232C3A" stroke-width="4"/>
+</g></g>''')
 
 
 def katana(a, animated):
@@ -289,16 +404,39 @@ def katana(a, animated):
 <stop stop-color="#FFE8A1"/><stop offset=".28" stop-color="#C77A28"/>
 <stop offset=".52" stop-color="#FFDC81"/><stop offset="1" stop-color="#84441F"/>
 </linearGradient>
-<path id="saya" d="M165 896Q341 931 529 885Q542 884 539 903Q345 956 159 924Z"/>
+<path id="saya" d="M182 899Q341 931 529 885Q542 884 539 903Q345 956 176 927Z"/>
 <clipPath id="lacquer"><use href="#saya"/></clipPath>
 <path id="cord" d="M225 924C197 951 173 925 220 920C247 908 253 933 225 924
 Q247 948 291 941M224 922Q253 939 302 935"/>
 </defs>
 <g id="katana" stroke="#241B21" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<path d="M23 890L154 917Q336 952 532 901" stroke="#47211B" stroke-width="23" opacity=".55" fill="none"/>
+<g transform="translate(460 0) scale(-.825 1)">
+<path d="M183 921Q336 951 532 901" stroke="#47211B" stroke-width="23" opacity=".55" fill="none"/>
+</g>''')
+    # The scabbard is painted last so it covers the blade as it slides home.
+    a.parts.append('''<g class="sword" transform="translate(385 896)">
+<g transform="translate(75 -896) scale(-.825 1)">''')
+    if animated:
+        a.parts.append('''<g class="scene" display="none">
+<path d="M168 902Q345 934 520 893Q501 914 476 917Q334 946 164 921Z" fill="#8FAFC6"/>
+<path d="M174 912Q353 942 509 898Q490 914 461 918Q337 944 172 919Z" fill="#FFF9DE" stroke="none"/>
+<path d="M190 907Q345 937 509 897M472 906L462 916" fill="none" stroke="#FCFCF8" stroke-width="2"/>
+<path d="M281 921L303 921 274 928 253 926ZM387 918L437 912 401 920 365 925Z" fill="white" stroke="none"/>
+</g>''')
+    a.parts.append(f'''<g transform="translate(161 910) rotate(11)">
+<rect x="-141" y="-13" width="166" height="26" rx="5" fill="#15263B"/>
+<path fill="#FFE1A4" stroke="none" d="{' '.join(f'M{x} 0l7-6 7 6-7 6Z' for x in range(-127, -27, 17))}"/>
+<path stroke="#637084" stroke-width="2" fill="none" d="{' '.join(f'M{x} -10l6 3 6-3M{x} 10l6-3 6 3' for x in range(-126, -26, 17))}"/>
+<path fill="url(#brass)" d="M-130-13V13H-140Q-147 12-147 0T-140-13ZM-25-14H16V14H-25Z"/>
+<ellipse rx="12" ry="34" fill="url(#brass)"/>
+<ellipse cx="-3" rx="6" ry="29" fill="#714022" stroke-width="2"/>
+<path d="M-4-25Q-13-6-5 21M17-13V13M23-12V13" stroke="#FFCD65" stroke-width="2" fill="none"/>
+</g>
+</g></g>
+<g transform="translate(460 0) scale(-.825 1)">
 <use href="#saya" fill="#101928"/>
-<path d="M167 899Q345 934 527 889L529 896Q343 940 166 913Z" fill="#314764" stroke="none"/>
-<path d="M177 901Q335 932 508 894" stroke="#97A3AC" stroke-width="2" fill="none"/>
+<path d="M184 902Q345 934 527 889L529 896Q343 940 181 915Z" fill="#314764" stroke="none"/>
+<path d="M184 903Q335 932 508 894" stroke="#97A3AC" stroke-width="2" fill="none"/>
 <path d="M346 935Q415 931 509 908" stroke="#C48036" stroke-width="2" fill="none"/>''')
     if animated:
         a.parts.append('''<g clip-path="url(#lacquer)" fill="#FFF2C1" stroke="none">
@@ -308,24 +446,42 @@ Q247 948 291 941M224 922Q253 939 302 935"/>
 <g transform="translate(468 909)" fill="#FFCF72" stroke="none">
 {''.join(f'<ellipse cy="-5" rx="2.5" ry="3.6" transform="rotate({angle})"/>' for angle in range(0, 360, 72))}
 </g>
-<g transform="translate(161 910) rotate(11)">
-<rect x="-141" y="-13" width="166" height="26" rx="5" fill="#15263B"/>
-<path fill="#FFE1A4" stroke="none" d="{' '.join(f'M{x} 0l7-6 7 6-7 6Z' for x in range(-127, -27, 17))}"/>
-<path stroke="#637084" stroke-width="2" fill="none" d="{' '.join(f'M{x} -10l6 3 6-3M{x} 10l6-3 6 3' for x in range(-126, -26, 17))}"/>
-<path fill="url(#brass)" d="M-130-13V13H-140Q-147 12-147 0T-140-13ZM-25-14H16V14H-25Z"/>
-<ellipse rx="12" ry="34" fill="url(#brass)"/>
-<ellipse cx="-3" rx="6" ry="29" fill="#714022" stroke-width="2"/>
-<path d="M-4-25Q-13-6-5 21M17-13V13M23-12V13" stroke="#FFCD65" stroke-width="2" fill="none"/>
-</g>
+<path d="M182 898L176 927 185 928 191 900Z" fill="url(#brass)"/>
 <path d="M203 904L199 929 229 933 233 907Z" fill="#AE3021"/>
 <path d="M210 906L206 927M217 907L214 928M225 908L221 928" stroke="#F4773D" stroke-width="4"/>
 <g fill="none"><use href="#cord" stroke-width="9"/><use href="#cord" stroke="#D74127" stroke-width="5"/>
 <use href="#cord" stroke="#FFAD62" stroke-width="1.5" y="-1"/></g>
 <circle cx="224" cy="923" r="6" fill="url(#brass)"/>
-</g>''')
+</g></g>''')
     if animated:
-        a.parts.append('''<g transform="translate(168 882)">
-<path class="glint" transform="scale(0)" fill="#FFFBD5" d="M0-25Q2-3 23 0Q2 2 0 25Q-2 2-23 0Q-2-3 0-25Z"/></g>''')
+        a.parts.append('''<g transform="translate(321 882)">
+<path class="glint" transform="scale(0)" fill="#FFFBD5" d="M0-25Q2-3 23 0Q2 2 0 25Q-2 2-23 0Q-2-3 0-25Z"/></g>
+<g class="scene" display="none"><g class="armed" opacity="0">
+<g class="paw"><g transform="translate(-352 -813)"><use href="#print" clip-path="url(#fur)"/></g></g>
+</g></g>''')
+
+
+def petal_cut(a):
+    # The two halves share an unbroken silhouette until the edge meets the petal.
+    a.parts.append('''<g class="trail" fill="none" stroke-dasharray="392" stroke-linecap="round">
+<path d="M235 329Q75 393 50 600" stroke="#FFE9BC" stroke-width="8"/>
+<path d="M202 332Q47 426 41 562" stroke="#FFFCED" stroke-width="3"/>
+<path d="M187 372Q80 456 63 602" stroke="#F5AD71" stroke-width="3"/>
+</g>
+<g class="sakura" stroke="#843440" stroke-width="3" stroke-linejoin="round" fill="#FFA3A3">
+<g class="upper">
+<path d="M-22 0Q-24-22-5-29L0-19 7-28Q26-16 22 0"/>
+<path d="M-17 0Q-19-14-9-19L-11-1M11-17Q20-9 17 0L11 0" fill="#FFE1CD" stroke="none"/>
+</g>
+<g class="lower">
+<path d="M-22 0Q-21 16 0 30Q21 16 22 0"/>
+<path d="M-16 0Q-15 12-3 21L-10 0M17 0L6 18 11 0" fill="#FFE1CD" stroke="none"/>
+<path d="M-5 3L0 25 5 3 0 15Z" fill="#C54557" stroke="none"/>
+</g></g>
+<g transform="translate(152 478)"><g class="spark" fill="#FFFBD5">
+<path d="M-64-91L-6-15 15 72 5 12 62 82 11 1 29-27 3-12Z"/>
+<path d="M15-34L59-79 25-32ZM-22 3L-74 31-31 2ZM34 5L82-10 45 10Z" fill="#FFCE76"/>
+</g></g>''')
 
 
 def lakeside(a, x, width, animated):
@@ -335,6 +491,7 @@ def lakeside(a, x, width, animated):
         a.parts.append(MOTION)
         a.parts.append('<g class="scene" display="none">')
         bernedoodle(a)
+        petal_cut(a)
         a.parts.append('</g>')
     katana(a, animated)
     a.parts.append('</g>')
@@ -344,7 +501,9 @@ def masthead(theme, mobile, animated):
     w, h, left = (400, 250, 200) if mobile else (1000, 480, 616)
     a = Art(w, h, theme, "Umang Dhawan — Chicago", "Fewer bugs. More walks. A paper boat rides the waves beside a Bernedoodle typing on the Chicago lakefront. A sheathed katana rests on his desk.")
     if animated:
-        a.description += " The guard glints as he looks up at you and tilts his head. His ears flop as he blinks, then he goes back to typing."
+        a.description += (" The guard glints as he looks up at you and tilts his head. His ears flop as he blinks."
+                          " Occasionally he draws the katana, slices a falling cherry blossom petal in two,"
+                          " sheathes the blade and goes back to typing.")
     a.rect(0, 0, w, h, "bg")
     if mobile:
         a.display("CHICAGO", 14, 31, 18, "muted", 1.3)
