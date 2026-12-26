@@ -10,8 +10,8 @@
   "assets": [
     {
       "path": "assets/profile-studio/masthead-light.svg",
-      "sha256": "d8a7ca1163d1b0e9791cea05979c5ed8cef05cfec6e2ebe75ad23e91e70aa15f",
-      "bytes": 593776,
+      "sha256": "facac838521a9f29a6eaf98413c97f71c94da5521d90d8a43fcb4165519a8690",
+      "bytes": 595964,
       "theme": "light",
       "mobile": false,
       "motion": "css"
@@ -42,8 +42,8 @@
     },
     {
       "path": "assets/profile-studio/masthead-mobile-light.svg",
-      "sha256": "d6db8d89a62d23cd10fdefdccb8bb8969da80387185bb59624ffc12f0426e7b5",
-      "bytes": 589888,
+      "sha256": "c4236f63ecea40178cea42dbd2f3d74336b6f39feccf394a3270670119b9e95c",
+      "bytes": 592076,
       "theme": "light",
       "mobile": true,
       "motion": "css"
@@ -74,8 +74,8 @@
     },
     {
       "path": "assets/profile-studio/masthead-dark.svg",
-      "sha256": "28c47e2645ba00f01a31780835075ff828ef5ca83ee610d57138986000c1389f",
-      "bytes": 593776,
+      "sha256": "8ad34ee75ee8d7833d779ea71e9b2ed2e7a082c88a1240c1fd1777b0aa5bdadd",
+      "bytes": 595964,
       "theme": "dark",
       "mobile": false,
       "motion": "css"
@@ -106,8 +106,8 @@
     },
     {
       "path": "assets/profile-studio/masthead-mobile-dark.svg",
-      "sha256": "9a1b5ac2c7ae0c1780eeeee564f09d9e36e6586aff573aa5579bf9d36f52c109",
-      "bytes": 589888,
+      "sha256": "e21ce011c574da3928139e338641492b93cae502709316bea4ecdf534d2e5212",
+      "bytes": 592076,
       "theme": "dark",
       "mobile": true,
       "motion": "css"

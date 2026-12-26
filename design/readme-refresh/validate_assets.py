@@ -22,6 +22,7 @@ MOTION = {
     "masthead": (
         ("head", "nod"), ("turn", "glance"), ("lids", "blink"), ("foreleg", "type"),
         ("left-ear", "flop"), ("right-ear", "flop"), ("viewer-lids", "viewer-blink"),
+        ("gaze", "focus"), ("pupils", "track"), ("wink", "wink"),
         ("sheen", "reflect"), ("glint", "glint"),
         ("typing", "typing"), ("armed", "armed"), ("watch", "follow"),
         ("sword", "draw"), ("paw", "grip"), ("sleeve", "bend"),
@@ -272,7 +273,7 @@ def main() -> None:
         "checks": [
             "XML, unique IDs, and fragment references",
             "README asset existence, motion preferences and static fallbacks",
-            "Bernedoodle turn, nod, ear movement, both blinks and typing, katana draw, petal cut and return, lantern relay, print shop and paw seal animations",
+            "Bernedoodle turn, nod, ear movement, both blinks and typing, petal tracking, katana draw, cut, wink and return, lantern relay, print shop and paw seal animations",
             "accessible SVG title and description",
             "no scripts, foreignObject, remote dependencies, or unresolved paint/font CSS variables",
             "no active animation in static siblings",

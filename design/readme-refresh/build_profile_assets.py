@@ -164,9 +164,12 @@ MOTION = """<style>
   .wake { animation: drift 3.6s linear infinite }
   .petal { animation: fall 8s linear infinite }
   .head { transform-origin: 502px 578px; animation: nod 12s ease-in-out infinite }
-  .turn { animation: glance 12s step-end infinite }
+  .turn { animation: glance 24s step-end infinite }
   .lids { animation: blink 12s ease-in-out infinite }
+  .gaze { animation: focus 24s linear infinite }
+  .pupils { animation: track 24s linear infinite }
   .viewer-lids { animation: viewer-blink 12s ease-in-out infinite }
+  .wink { animation: wink 24s ease-in-out infinite }
   .left-ear { transform-origin: 65px 130px; animation: flop 12s ease-in-out infinite }
   .right-ear { transform-origin: 300px 130px; animation: flop 12s ease-in-out .07s infinite }
   .foreleg { transform-origin: 458px 855px; animation: type 12s ease-in-out infinite }
@@ -187,9 +190,29 @@ MOTION = """<style>
 @keyframes typing { 0%,53% { opacity: 1 } 34.5% { opacity: 0 } }
 @keyframes armed { 0%,53% { opacity: 0 } 34.5% { opacity: 1 } }
 @keyframes follow {
-  0%,34.5%,48%,100% { transform: rotate(0) }
-  41%,43.7% { transform: rotate(9deg) }
-  45.6% { transform: rotate(-3deg) }
+  0%,33.3%,51.4%,100% { transform: rotate(0) }
+  35% { transform: rotate(14deg) }
+  39.5% { transform: rotate(11deg) }
+  43.7% { transform: rotate(7deg) }
+  45.4% { transform: rotate(-3deg) }
+  46.7%,47.2% { transform: rotate(4deg) }
+  48.2% { transform: rotate(13deg) }
+  49% { transform: rotate(11deg) }
+  50.3% { transform: rotate(2deg) }
+}
+@keyframes focus {
+  0%,32.5%,45.8%,100% { opacity: 0 }
+  32.9%,45.5% { opacity: 1 }
+}
+@keyframes track {
+  0%,32.5%,45.8%,100% { transform: translate(0,0) }
+  33.2% { transform: translate(4px,-6px) }
+  35% { transform: translate(0,-5px) }
+  38% { transform: translate(-2px,-3px) }
+  40% { transform: translate(-1px,-2px) }
+  42.2% { transform: translate(-3px,0) }
+  44.25% { transform: translate(-3px,1px) }
+  45.5% { transform: translate(-2px,3px) }
 }
 @keyframes flutter {
   0%,32%,52%,100% { opacity: 0 }
@@ -256,23 +279,30 @@ MOTION = """<style>
   55%,59% { transform: translate(6px,-10px) rotate(14deg) }
 }
 @keyframes glance {
-  0%,64.5% { transform: translateX(0) }
-  41.5%,63.5% { transform: translateX(-400px) }
-  42.5%,62.5% { transform: translateX(-800px) }
-  43.5% { transform: translateX(-1200px) }
+  0%,32.25%,51.3%,82.25% { transform: translateX(0) }
+  20.75%,31.75%,45.8%,50.8%,70.75%,81.75% { transform: translateX(-400px) }
+  21.25%,31.25%,46.2%,50.3%,71.25%,81.25% { transform: translateX(-800px) }
+  21.75%,46.6%,71.75% { transform: translateX(-1200px) }
 }
 @keyframes flop {
-  0%,49%,61.9%,100% { transform: rotate(0) }
+  0%,49%,61.9%,94.4%,100% { transform: rotate(0) }
   51.5% { transform: rotate(5deg) }
   53.8% { transform: rotate(-5.5deg) }
   55.5% { transform: rotate(.5deg) }
   57%,59% { transform: rotate(-1.5deg) }
   60.5% { transform: rotate(-4deg) }
   61.5% { transform: rotate(1deg) }
+  95.8% { transform: rotate(3deg) }
+  97.2% { transform: rotate(-3deg) }
+  98.7% { transform: rotate(1deg) }
 }
 @keyframes viewer-blink {
   0%,55.6%,58.3%,100% { transform: translateY(-36px) }
   56.4%,57.3% { transform: translateY(0) }
+}
+@keyframes wink {
+  0%,47.3%,49.65%,100% { transform: scaleY(0) }
+  47.75%,49.05% { transform: scaleY(1) }
 }
 @keyframes blink {
   0%,9%,11.5%,27%,29.5%,40%,66%,82%,84.5%,100% { transform: translateY(-32px) }
@@ -324,8 +354,15 @@ Q321 509 328 490Q328 500 337 500Q321 481 346 466Q335 451 352 439Q344 443 343 437
 <clipPath id="head"><use href="#curls"/></clipPath>
 <clipPath id="pose"><rect x="302" y="294" width="400" height="370"/></clipPath>
 <clipPath id="outline"><path d="M300 300H690V610H544V570H425V630H300Z"/></clipPath>
-<clipPath id="eyes"><path d="M393 477Q403 466 418 484Q404 506 393 477Z
-M461 467Q470 449 501 457Q495 479 464 478Z"/></clipPath>
+<path id="eye-shape" d="M393 478Q404 466 418 484C412 497 396 500 393 478Z
+M461 467Q470 449 501 457Q494 479 464 477Z"/>
+<clipPath id="eyes"><use href="#eye-shape"/></clipPath>
+<linearGradient id="eyelid-shadow" x2="0" y2="1">
+<stop stop-color="#542A19"/><stop offset=".34" stop-color="#F4D1A1"/>
+<stop offset=".7" stop-color="#FFE3BF"/><stop offset="1" stop-color="#9D684B"/>
+</linearGradient>
+<clipPath id="irises"><ellipse cx="404" cy="484" rx="8.3" ry="10.4" transform="rotate(-18 404 484)"/>
+<circle cx="474" cy="466" r="11.3"/></clipPath>
 <clipPath id="sleeve"><path d="M285 821Q283 811 292 806Q292 794 304 792Q307 784 316 779
 Q329 749 356 753Q371 740 407 757Q432 757 452 763L461 858L380 841
 Q372 841 366 846Q352 856 341 852Q323 855 318 850Q305 852 301 845Q281 846 285 821Z"/></clipPath>
@@ -341,7 +378,14 @@ Q372 841 366 846Q352 856 341 852Q323 855 318 850Q305 852 301 845Q281 846 285 821
     a.parts.append('''<g class="watch"><g class="head"><g clip-path="url(#pose)"><g class="turn">
 <use href="#print" clip-path="url(#head)"/>
 <use href="#curls" clip-path="url(#outline)" fill="none" stroke="#231E20" stroke-width="1.6" stroke-linejoin="round"/>
-<g clip-path="url(#eyes)"><g class="lids">
+<g clip-path="url(#eyes)">
+<g class="gaze" opacity="0">
+<g fill="url(#eyelid-shadow)"><rect x="391" y="473" width="29" height="22"/>
+<rect x="460" y="454" width="44" height="24"/></g>
+<g class="pupils"><use href="#print" clip-path="url(#irises)"/></g>
+<use href="#eye-shape" fill="none" stroke="#221814" stroke-width="3"/>
+</g>
+<g class="lids">
 <path d="M390 464H420V505H390ZM460 448H504V482H460Z" fill="#332D2C"/>
 <path d="M393 479Q402 492 417 484M463 469Q480 475 501 459" fill="none" stroke="#120F13" stroke-width="5"/>
 <path d="M393 476Q402 489 417 481M463 466Q480 472 501 456" fill="none" stroke="#775445" stroke-width="2"/>
@@ -358,7 +402,11 @@ C92 273 52 250 64 225Q75 210 61 191C44 168 81 143 65 112Q56 136 37 131H0Z"/></cl
 <clipPath id="lid"><rect x="145" y="158" width="47" height="33"/></clipPath>
 <use id="closed" href="#poses" clip-path="url(#lid)"/>
 <clipPath id="viewer-eyes"><path d="M107 169Q126 137 147 175Q124 198 107 169Z
-M201 174Q207 129 244 156Q239 185 201 174Z"/></clipPath></defs>
+M201 174Q207 129 244 156Q239 185 201 174Z"/></clipPath>
+<clipPath id="wink-mask">
+<path class="wink" style="transform-origin:0 143px" d="M198 143H247V159Q225 170 198 166Z"/>
+<path class="wink" style="transform-origin:0 178px" d="M198 164Q225 168 247 157V178H198Z"/>
+</clipPath></defs>
 <g transform="translate(720 298)" clip-path="url(#frame)"><use href="#poses"/></g>
 <g transform="translate(1120 298)" clip-path="url(#frame)"><use href="#poses" x="-364"/></g>
 <g transform="translate(1520 298)">
@@ -368,7 +416,9 @@ M201 174Q207 129 244 156Q239 185 201 174Z"/></clipPath></defs>
 <g clip-path="url(#viewer-eyes)"><g class="viewer-lids">
 <use href="#closed" transform="translate(297 -5) scale(-1 1)"/>
 <use href="#closed" x="54" y="-14"/>
-</g></g></g></g></g></g></g>
+</g>
+<g clip-path="url(#wink-mask)"><use href="#closed" x="54" y="-14"/></g>
+</g></g></g></g></g></g>
 <g class="typing"><ellipse cx="333" cy="844" rx="65" ry="15" fill="url(#shadow)"/>
 <g class="foreleg"><use href="#print" clip-path="url(#sleeve)"/></g></g>
 <defs>
@@ -502,8 +552,8 @@ def masthead(theme, mobile, animated):
     a = Art(w, h, theme, "Umang Dhawan — Chicago", "Fewer bugs. More walks. A paper boat rides the waves beside a Bernedoodle typing on the Chicago lakefront. A sheathed katana rests on his desk.")
     if animated:
         a.description += (" The guard glints as he looks up at you and tilts his head. His ears flop as he blinks."
-                          " Occasionally he draws the katana, slices a falling cherry blossom petal in two,"
-                          " sheathes the blade and goes back to typing.")
+                          " He follows a falling cherry blossom petal with his eyes, draws the katana and slices the petal in two."
+                          " He winks at you, sheathes the blade and goes back to typing.")
     a.rect(0, 0, w, h, "bg")
     if mobile:
         a.display("CHICAGO", 14, 31, 18, "muted", 1.3)
